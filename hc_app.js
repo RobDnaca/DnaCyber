@@ -1,0 +1,434 @@
+/* DNA Cyber business health check.
+   Runs entirely in the browser: answers are scored here and the PDF is made here.
+   The business name is held only in this page's memory: it is never sent, stored or put in the address bar. */
+{
+const Q = window.DNA_QUESTIONS;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SHIELD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 4.5 5.8v5.7c0 4.9 3.2 8.2 7.5 9.7 4.3-1.5 7.5-4.8 7.5-9.7V5.8z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></svg>';
+const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+/* Where guide links in the PDF point. On DNA's own site they use the page's address; elsewhere the portal preview. */
+const PORTAL_URL = /(^|\.)dnacyber\.com\.au$/.test(location.hostname) ? location.origin + location.pathname : 'https://claude.ai/artifact/CqAJMpovYWkw1kW4nvVMqb';
+const HASH = 'health-check';
+
+/* ---------- scoring (same rules as the original engine, without domain checks) ---------- */
+const GRADES = [[85,'A','Low risk'],[70,'B','Moderate risk'],[55,'C','Elevated risk'],[40,'D','High risk'],[0,'F','Critical risk']];
+/* Answer values are in tenths, so sum in whole tenths: exact, and identical in every browser. */
+const avg = rows => { const w = rows.reduce((a, r) => a + r.weight, 0); if (!w) return null; const t = rows.reduce((a, r) => a + r.weight * Math.round(r.value * 10), 0); return Math.floor(100 * t / w + 0.5) / 10; };
+function score(answers) {
+  const per = Q.questions.filter(q => q.id in answers).map(q => { const [label, value] = q.options[answers[q.id]];
+    return {q, id: q.id, area: q.area, weight: q.weight, critical: q.critical, e8: q.e8, value: +value, answer: label, unsure: /^not sure/i.test(label)}; });
+  const areas = Q.areas.map(a => ({id: a.id, name: a.name, score: avg(per.filter(r => r.area === a.id))}));
+  const e8 = Q.essential_eight.map(c => { const s = avg(per.filter(r => r.e8.includes(c.id))); return {name: c.name, score: s, status: s === null ? null : s >= 85 ? 'Strong' : s >= 50 ? 'Partial' : 'Weak'}; });
+  const fixes = per.filter(r => r.value < 1).map(r => ({id: r.id, ...r.q.fix, critical: r.critical && r.value < 0.5, answer: r.answer,
+    impact: Math.round(r.weight * (1 - r.value) * (r.critical ? 2 : 1) * 1000) / 1000}))
+    .sort((a, b) => (b.impact - a.impact) || ((a.effort === 'Quick win' ? 0 : 1) - (b.effort === 'Quick win' ? 0 : 1)) || (a.id < b.id ? -1 : 1));
+  const overall = avg(per);
+  let [grade, band] = GRADES.find(g => overall >= g[0]).slice(1), capped = false;
+  if (fixes.some(f => f.critical) && 'AB'.includes(grade)) { grade = 'C'; band = 'Elevated risk'; capped = true; }
+  return {overall, grade, band, capped, areas, e8, fixes, answered: per.length, total: Q.questions.length, unsure: per.filter(r => r.unsure).length};
+}
+
+/* ---------- state (name kept in memory only) ---------- */
+let S = {view: 'start', area: 0, answers: {}}, NAME = '', TEAM = '', IND = '', R = null, REF = '', lastFocus = null;
+let DL = null;
+try { window.claude?.use?.('downloads').then(d => { DL = d; }).catch(() => {}); } catch (e) {}
+
+/* ---------- overlay ---------- */
+const box = document.createElement('div');
+box.className = 'hc'; box.id = 'hc'; box.hidden = true;
+box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Business cyber health check');
+box.innerHTML = `<div class="hc-bar"><img src="logo.png" alt="DNA Cyber Security"><span>Business cyber health check</span>
+  <button class="iconbtn" type="button" id="hcClose" aria-label="Close the health check"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="hc-main" id="hcView"></div>`;
+document.body.appendChild(box);
+const V = $('hcView');
+
+function open() {
+  if (!box.hidden) return;
+  lastFocus = document.activeElement;
+  box.hidden = false; document.body.style.overflow = 'hidden';
+  requestAnimationFrame(() => box.classList.add('show'));
+  render(); $('hcClose').focus({preventScroll: true});
+  try { if (location.hash !== '#' + HASH) history.replaceState(null, '', '#' + HASH); } catch (e) {}
+}
+function close(keepHash) {
+  if (box.hidden) return;
+  box.classList.remove('show'); document.body.style.overflow = '';
+  setTimeout(() => { box.hidden = true; }, 250);
+  if (!keepHash) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  lastFocus?.focus?.({preventScroll: true});
+}
+$('hcClose').addEventListener('click', () => close());
+document.addEventListener('click', e => { const t = e.target.closest('[data-hc]'); if (t) { e.preventDefault(); open(); } });
+addEventListener('hashchange', () => { if (location.hash === '#' + HASH) open(); else close(true); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
+
+function render() {
+  ({start: renderStart, quiz: renderQuiz, results: renderResults})[S.view === 'scan' ? 'quiz' : S.view]();
+  box.scrollTo({top: 0});
+}
+
+/* ---------- start ---------- */
+function renderStart() {
+  const opt = (list, cur) => list.map(x => `<option value="${esc(x)}"${x === cur ? ' selected' : ''}>${x || 'Choose…'}</option>`).join('');
+  V.innerHTML = `<div class="hc-view hc-start"><div>
+    <h1>How exposed is your business to a cyber attack?</h1>
+    <p class="lead">Answer ${Q.questions.length} quick questions about how your business works today. You get a grade, scores by area, an Essential Eight view and a priority list of fixes, each linked to a step-by-step guide.</p>
+    <div class="hc-covers">${Q.areas.map(a => `<span>${esc(a.name)}</span>`).join('')}</div>
+    <form class="hc-form" id="hcForm" novalidate>
+      <label class="full" for="hcName">Business name <small>Optional. Only appears on your own screen and PDF.</small>
+        <input id="hcName" autocomplete="off" spellcheck="false" value="${esc(NAME)}"></label>
+      <label for="hcTeam">Team size<select id="hcTeam">${opt(['', 'Just me', '2 to 4', '5 to 19', '20 to 49', '50 to 199', '200 or more'], TEAM)}</select></label>
+      <label for="hcInd">Industry<select id="hcInd">${opt(['', 'Accounting or finance', 'Allied health or medical', 'Construction or trades', 'Legal or conveyancing', 'Real estate', 'Retail or eCommerce', 'Professional services', 'Hospitality', 'Other'], IND)}</select></label>
+      <p class="hc-priv">${LOCK}<span>Private by design: everything runs in your browser. Your business name and answers are not sent to DNA or saved anywhere, and are cleared when you close this page.</span></p>
+      <div class="hc-act"><button class="btn pri" type="submit">Start the health check</button><span class="hc-note">About 6 minutes</span></div>
+    </form></div>
+    <div class="hc-radar" aria-hidden="true">
+      <span class="hc-blip" style="left:8%;top:22%;--c:var(--green)"><i></i>MFA</span>
+      <span class="hc-blip" style="right:7%;top:30%;--c:#f0a92e"><i></i>Backups</span>
+      <span class="hc-blip" style="left:10%;bottom:24%;--c:var(--red)"><i></i>Payments</span>
+      <span class="hc-blip" style="right:10%;bottom:16%;--c:var(--green)"><i></i>Updates</span>
+      <div class="hc-shield">${SHIELD}</div></div></div>`;
+  $('hcForm').addEventListener('submit', e => {
+    e.preventDefault();
+    NAME = $('hcName').value.trim().slice(0, 120); TEAM = $('hcTeam').value; IND = $('hcInd').value;
+    S.view = 'quiz'; S.area = 0; render();
+  });
+}
+
+/* ---------- questions ---------- */
+function renderQuiz() {
+  const A = Q.areas, a = A[S.area], qs = Q.questions.filter(q => q.area === a.id), n = Object.keys(S.answers).length, T = Q.questions.length;
+  V.innerHTML = `<div class="hc-view">
+   <div class="hc-qhead"><div><h2>${esc(a.name)}</h2><p>${esc(a.desc)}</p></div><span class="hc-note" id="hcCount">${n} of ${T} answered</span></div>
+   <div class="hc-steps" role="tablist">${A.map((x, i) => { const d = Q.questions.filter(q => q.area === x.id).every(q => q.id in S.answers);
+     return `<button type="button" role="tab" data-area="${i}" aria-selected="${i === S.area}" class="${i === S.area ? 'on' : ''} ${d ? 'done' : ''}"><b>${i + 1}</b>${esc(x.name)}</button>`; }).join('')}</div>
+   <div class="hc-prog"><i id="hcProg" style="width:${n / T * 100}%"></i></div>
+   <div class="hc-qs">${qs.map((q, k) => `<div class="hc-q ${q.id in S.answers ? 'ans' : ''}" style="--i:${k}">
+     <h3>${esc(q.text)}${q.critical ? '<span class="crit">Critical control</span>' : ''}</h3>${q.help ? `<p class="help">${esc(q.help)}</p>` : ''}
+     <div class="hc-opts" role="radiogroup" aria-label="${esc(q.text)}">${q.options.map((o, i) => `<button type="button" role="radio" data-q="${q.id}" data-o="${i}" aria-checked="${S.answers[q.id] === i}">${esc(o[0])}</button>`).join('')}</div></div>`).join('')}</div>
+   <div class="hc-nav"><button class="btn" type="button" id="hcBack">${S.area ? 'Previous area' : 'Back'}</button>
+   <span id="hcHint">Skip anything you don’t want to answer; it isn’t scored.</span>
+   <button class="btn pri" type="button" id="hcNext">${S.area < A.length - 1 ? 'Next: ' + esc(A[S.area + 1].name) : 'See my results'}</button></div></div>`;
+}
+
+V.addEventListener('click', e => {
+  const o = e.target.closest('[data-q]');
+  if (o) {
+    S.answers[o.dataset.q] = +o.dataset.o;
+    const q = o.closest('.hc-q'); q.classList.add('ans');
+    q.querySelectorAll('[role=radio]').forEach(b => b.setAttribute('aria-checked', String(b === o)));
+    const n = Object.keys(S.answers).length; $('hcProg').style.width = (n / Q.questions.length * 100) + '%'; $('hcCount').textContent = `${n} of ${Q.questions.length} answered`;
+    const nx = q.nextElementSibling; if (nx && !nx.classList.contains('ans') && innerWidth < 860) nx.scrollIntoView({behavior: 'smooth', block: 'center'});
+    return;
+  }
+  const t = e.target.closest('[data-area]'); if (t) { S.area = +t.dataset.area; render(); return; }
+  if (e.target.closest('#hcBack')) { if (S.area) S.area--; else S.view = 'start'; render(); return; }
+  if (e.target.closest('#hcNext')) { if (S.area < Q.areas.length - 1) { S.area++; render(); } else analyse(); return; }
+  if (e.target.closest('#hcEdit')) { S.view = 'quiz'; S.area = 0; render(); return; }
+  if (e.target.closest('#hcAgain')) { S = {view: 'start', area: 0, answers: {}}; NAME = TEAM = IND = ''; R = null; render(); return; }
+  if (e.target.closest('#hcPdf')) { downloadPdf(); return; }
+  if (e.target.closest('a[href^="#"]')) close(true);
+});
+
+/* ---------- analysing: the DNA Cyber analyst bot ---------- */
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const AICON = {
+  identity: '<path d="M14.5 9.5a4.5 4.5 0 1 1-1.3-3.2"/><path d="M13 11l7 7M17 15l2-2M19 17l2-2"/>',
+  payments: '<rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19M6 15h4"/>',
+  devices: '<rect x="3" y="4.5" width="14" height="10" rx="1.5"/><path d="M1.5 18h17"/><rect x="18.5" y="8" width="4" height="10" rx="1"/>',
+  backups: '<ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v6c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8v-6M4 11.5v6c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8v-6"/>',
+  network: '<path d="M2 9a15 15 0 0 1 20 0M5.2 12.6a10.5 10.5 0 0 1 13.6 0M8.6 16.1a5.5 5.5 0 0 1 6.8 0"/><circle cx="12" cy="19.2" r="1"/>',
+  readiness: '<path d="M12 3 4.5 6v5.5c0 4.8 3.2 8 7.5 9.5 4.3-1.5 7.5-4.7 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/>'
+};
+const SAY = {
+  identity: 'Checking who can log in, and how',
+  payments: 'Following how money leaves the business',
+  devices: 'Inspecting laptops, phones and updates',
+  backups: 'Testing whether you could recover from ransomware',
+  network: 'Probing the router, Wi-Fi and remote access',
+  readiness: 'Reviewing your plan for a bad day'
+};
+const POS = [[15, 20], [15, 47], [15, 74], [85, 20], [85, 47], [85, 74]];
+const BOT = `<svg class="body" viewBox="0 0 220 240" aria-hidden="true">
+  <defs><linearGradient id="hcBotG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a4fb4"/><stop offset="1" stop-color="#071b44"/></linearGradient>
+  <linearGradient id="hcBotE" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22b25a"/><stop offset="1" stop-color="#4fc3f7"/></linearGradient></defs>
+  <line x1="110" y1="34" x2="110" y2="12" stroke="#4fc3f7" stroke-width="3" stroke-linecap="round"/>
+  <circle class="ant" cx="110" cy="10" r="7" fill="#22b25a"/>
+  <rect x="18" y="86" width="16" height="44" rx="6" fill="#0b2a6f" stroke="#4fc3f7" stroke-opacity=".5"/>
+  <rect x="186" y="86" width="16" height="44" rx="6" fill="#0b2a6f" stroke="#4fc3f7" stroke-opacity=".5"/>
+  <path d="M110 34C150 34 178 44 184 62V122C184 172 150 202 110 218C70 202 36 172 36 122V62C42 44 70 34 110 34Z" fill="url(#hcBotG)" stroke="#4fc3f7" stroke-width="2.5"/>
+  <path d="M110 46C142 46 164 54 170 68V80H50V68C56 54 78 46 110 46Z" fill="#ffffff" fill-opacity=".06"/>
+  <rect x="54" y="82" width="112" height="46" rx="23" fill="#020814" stroke="#4fc3f7" stroke-opacity=".55" stroke-width="1.5"/>
+  <g class="eye"><circle cx="110" cy="105" r="18" fill="#4fc3f7" fill-opacity=".14"/><circle cx="110" cy="105" r="11" fill="url(#hcBotE)"/><circle cx="106" cy="101" r="3.5" fill="#fff" fill-opacity=".85"/></g>
+  <g class="grill" fill="#4fc3f7" fill-opacity=".8"><rect x="88" y="146" width="44" height="5" rx="2.5"/><rect x="94" y="156" width="32" height="5" rx="2.5"/><rect x="100" y="166" width="20" height="5" rx="2.5"/></g>
+  <text x="110" y="198" text-anchor="middle" font-family="Poppins,Inter,sans-serif" font-weight="700" font-size="14" fill="#ffffff" fill-opacity=".9" letter-spacing="2">DNA</text>
+</svg>`;
+const ringHtml = (id, letter, gc) => { const C = 2 * Math.PI * 88; return `<div class="hc-ring" style="--gc:${gc}"><svg viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="88"/><circle class="fg" id="${id}" cx="100" cy="100" r="88" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="in"><b id="${id}L">${letter}</b><span id="${id}N">0 / 100</span></div></div>`; };
+
+async function analyse() {
+  if (!Object.keys(S.answers).length) { const h = $('hcHint'); h.textContent = 'Answer at least one question to get a result.'; h.style.color = '#ffb4b4'; return; }
+  S.view = 'scan';
+  R = score(S.answers);
+  REF = 'HC-' + Array.from(crypto.getRandomValues(new Uint8Array(4)), b => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let skip = false;
+  const T = ms => skip ? Promise.resolve() : wait(reduce ? Math.min(ms, 80) : ms);
+  const t0 = performance.now(), stamp = () => { const t = (performance.now() - t0) / 1000; return `00:${t < 10 ? '0' : ''}${t.toFixed(1)}`; };
+  const areas = Q.areas.map(a => ({...a, ...R.areas.find(x => x.id === a.id), n: Q.questions.filter(q => q.area === a.id && q.id in S.answers).length, gaps: R.fixes.filter(f => Q.questions.find(q => q.id === f.id).area === a.id)}));
+  const sts = s => s == null ? 'Not answered' : s >= 85 ? 'Strong' : s >= 50 ? 'Partial' : 'Weak';
+
+  V.innerHTML = `<div class="hc-an">
+    <div class="hc-an-head"><h2>Analysing ${esc(NAME || 'your business')}</h2><div class="hc-chips"><span id="anGaps">0 gaps</span><span id="anCrit">0 critical</span></div></div>
+    <div class="hc-an-prog"><div class="t"><i id="anBar"></i></div><b id="anPct">0%</b><span id="anStep">Starting the DNA Cyber analyst</span></div>
+    <div class="hc-stage" id="anStage">
+      <svg class="hc-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${POS.map(([x, y]) => `<line x1="${x}" y1="${y}" x2="50" y2="47"/>`).join('')}${POS.map(([x, y], i) => `<line class="flow" id="anL${i}" x1="${x}" y1="${y}" x2="50" y2="47"/>`).join('')}</svg>
+      <div class="hc-bot" id="anBot"><div class="halo"></div><div class="halo2"></div><div class="pulse"></div><div class="pulse p2"></div>
+        <div class="hc-e8dots">${Q.essential_eight.map((c, i) => `<i id="anE${i}" style="--a:${i * 45 + 22.5}deg" title="${esc(c.name)}"></i>`).join('')}</div>${BOT}</div>
+      <div class="hc-say" aria-live="polite"><b>DNA Cyber analyst</b><span id="anSay"></span></div>
+      <div class="hc-mods">${areas.map((a, i) => `<div class="hc-mod" id="anM${i}" style="left:${POS[i][0]}%;top:${POS[i][1]}%"><span class="ic"><svg viewBox="0 0 24 24">${AICON[a.id]}</svg></span><h4>${esc(a.name)}</h4><p id="anP${i}">Waiting</p><div class="mb"><i id="anB${i}"></i></div><span class="sc" id="anS${i}"></span></div>`).join('')}</div>
+      <div class="hc-final" id="anFinal">${ringHtml('anRing', '', GC[R.grade])}<h3 id="anFT">Building your report card</h3><p id="anFS">Ranking ${R.fixes.length} fixes by risk removed</p></div>
+      <button class="btn hc-skip" type="button" id="anSkip">Skip to results</button>
+    </div>
+    <div class="hc-log" id="anLog" aria-hidden="true"></div></div>`;
+  box.scrollTo({top: 0});
+  $('anSkip').addEventListener('click', () => { skip = true; });
+
+  const bot = $('anBot'), logEl = $('anLog'), sayEl = $('anSay');
+  const log = (txt, cls) => { const d = document.createElement('div'); d.innerHTML = `<em>${stamp()}</em>${cls ? `<span class="${cls}">${esc(txt)}</span>` : esc(txt)}`; logEl.appendChild(d); while (logEl.children.length > 14) logEl.firstChild.remove(); };
+  const say = async txt => { bot.classList.add('talk'); if (skip || reduce) sayEl.textContent = txt; else { sayEl.textContent = ''; for (let i = 1; i <= txt.length && !skip; i++) { sayEl.textContent = txt.slice(0, i); await wait(11); } sayEl.textContent = txt; } bot.classList.remove('talk'); };
+  const progress = (k, label) => { const p = Math.round(k / 8 * 100); $('anBar').style.width = p + '%'; $('anPct').textContent = p + '%'; if (label) $('anStep').textContent = label; };
+  const count = (el, to, ms, fmt) => new Promise(res => { if (skip || reduce || to == null) { el.textContent = fmt(to); return res(); } const s0 = performance.now();
+    const f = now => { const k = Math.min(1, (now - s0) / ms), v = to * (1 - Math.pow(1 - k, 3)); el.textContent = fmt(v); if (k < 1 && !skip) requestAnimationFrame(f); else { el.textContent = fmt(to); res(); } }; requestAnimationFrame(f); });
+  let gaps = 0, crit = 0;
+
+  // 1. power up
+  await T(120); bot.classList.add('live');
+  log('DNA Cyber analyst online', 'g');
+  log(`Loaded ${R.answered} of ${R.total} answers · scoring stays on this device`);
+  await say('Hello. I’m analysing your answers now.');
+  await T(250);
+
+  // 2. the six areas
+  for (let i = 0; i < areas.length; i++) {
+    const a = areas[i], m = $('anM' + i), line = $('anL' + i), c = col(a.score);
+    progress(i, `Analysing ${i + 1} of ${areas.length}: ${a.name}`);
+    m.classList.add('run'); line.style.setProperty('--c', '#4fc3f7'); line.classList.add('on');
+    $('anP' + i).textContent = 'Analysing…';
+    log(`Scanning ${a.name.toLowerCase()} · ${a.n} control${a.n === 1 ? '' : 's'}`);
+    say(SAY[a.id] + '…');
+    $('anB' + i).style.width = '100%'; $('anB' + i).style.background = '#4fc3f7';
+    await T(380);
+    for (const f of a.gaps.slice(0, 2)) { log(`${f.critical ? 'Critical gap' : 'Gap'}: ${f.title}`, f.critical ? 'r' : 'a'); await T(90); }
+    if (!a.gaps.length && a.n) log(`${a.name}: no gaps found`, 'g');
+    gaps += a.gaps.length; crit += a.gaps.filter(f => f.critical).length;
+    $('anGaps').textContent = `${gaps} gap${gaps === 1 ? '' : 's'}`; $('anCrit').textContent = `${crit} critical`; $('anCrit').classList.toggle('red', crit > 0);
+    m.style.setProperty('--c', c); line.style.setProperty('--c', c);
+    m.classList.remove('run'); m.classList.add('done'); line.classList.remove('on'); line.classList.add('done');
+    $('anB' + i).style.background = c; $('anB' + i).style.width = (a.score ?? 0) + '%';
+    $('anP' + i).textContent = sts(a.score);
+    await count($('anS' + i), a.score == null ? null : Math.round(a.score), 420, v => v == null ? '–' : String(Math.round(v)));
+    log(`${a.name} score ${a.score == null ? 'not answered' : Math.round(a.score)}`, a.score == null ? '' : a.score >= 70 ? 'g' : a.score >= 50 ? 'a' : 'r');
+    await T(110);
+  }
+
+  // 3. Essential Eight ring
+  progress(6, 'Cross-checking against the Essential Eight');
+  const sp2 = say('Cross-checking against the Essential Eight…');
+  const EC = {Strong: '#22b25a', Partial: '#f0a92e', Weak: '#ff6b6b'};
+  for (let i = 0; i < R.e8.length; i++) { const e = $('anE' + i), st = R.e8[i].status; if (st) { e.style.setProperty('--c', EC[st]); e.classList.add('on'); } await T(90); }
+  const cnt = k => R.e8.filter(e => e.status === k).length;
+  log(`Essential Eight: ${cnt('Strong')} strong · ${cnt('Partial')} partial · ${cnt('Weak')} weak`, cnt('Weak') ? 'a' : 'g');
+  await sp2; await T(200);
+
+  // 4. report card
+  progress(7, 'Building your report card');
+  $('anStage').classList.add('gather');
+  log(`Ranking ${R.fixes.length} fixes by risk removed`);
+  const fin = $('anFinal'); fin.classList.add('show');
+  const sp3 = say('Building your report card…');
+  await T(350);
+  const C = 2 * Math.PI * 88, ring = $('anRing');
+  ring.style.transition = skip || reduce ? 'none' : 'stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)';
+  ring.style.strokeDashoffset = String(C * (1 - R.overall / 100));
+  await count($('anRingN'), R.overall, 1100, v => `${Math.round(v)} / 100`);
+  $('anRingL').textContent = R.grade;
+  $('anFT').textContent = R.band; $('anFS').textContent = 'Report card ready';
+  progress(8, 'Done');
+  log(`Grade ${R.grade} · ${Math.round(R.overall)}/100 · ${R.band}`, 'AB'.includes(R.grade) ? 'g' : R.grade === 'C' ? 'a' : 'r');
+  await sp3; await T(1100);
+  if (S.view !== 'scan') return;
+  S.view = 'results'; render();
+}
+
+/* ---------- results ---------- */
+const GC = {A: '#22c55e', B: '#7ad35a', C: '#f0a92e', D: '#ff8a4c', F: '#ff6b6b'};
+const col = s => s == null ? 'rgba(255,255,255,.2)' : s >= 70 ? '#22b25a' : s >= 50 ? '#f0a92e' : '#ff6b6b';
+function renderResults() {
+  if (!R) { S.view = 'quiz'; return renderQuiz(); }
+  const C = 2 * Math.PI * 88, crit = R.fixes.filter(f => f.critical), top = R.fixes.slice(0, 8), rest = R.fixes.slice(8);
+  const sub = crit.length ? `You have ${crit.length} critical gap${crit.length > 1 ? 's' : ''}. Fix ${crit.length > 1 ? 'them' : 'it'} first: ${crit.length > 1 ? 'they are' : 'it is'} among the most common ways businesses lose money.`
+    : 'AB'.includes(R.grade) ? 'A solid base. The fixes below close the remaining gaps.' : 'Several important controls are missing. The fixes below are in order of risk removed.';
+  V.innerHTML = `<div class="hc-view">
+  <section class="hc-top" style="--gc:${GC[R.grade]}">
+    <div class="hc-ring"><svg viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="88"/><circle class="fg" id="hcRing" cx="100" cy="100" r="88" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="in"><b>${R.grade}</b><span>${Math.round(R.overall)} / 100</span></div></div>
+    <div><h2>${esc(R.band)}${NAME ? ' for ' + esc(NAME) : ''}</h2><p class="sub">${sub}</p>
+      <div class="hc-kpis"><div><b>${R.answered}/${R.total}</b><span>Questions answered</span></div><div><b>${crit.length}</b><span>Critical gaps</span></div><div><b>${R.fixes.length}</b><span>Fixes found</span></div></div>
+      ${R.capped ? '<p class="hc-warn">Grade capped at C because a critical control is missing.</p>' : ''}
+      <div class="hc-ract"><button class="btn pri" type="button" id="hcPdf">Download PDF report</button><button class="btn" type="button" id="hcEdit">Change answers</button><button class="btn" type="button" id="hcAgain">Start again</button></div>
+      <p class="hc-msg" id="hcMsg" role="status"></p></div>
+  </section>
+  <div class="hc-grid">
+    <section class="hc-panel"><h3>Score by area</h3>${R.areas.map(a => `<div class="hc-arow"><span>${esc(a.name)}</span><b>${a.score == null ? '–' : Math.round(a.score)}</b><div class="t"><i data-w="${a.score ?? 0}" style="--c:${col(a.score)}"></i></div></div>`).join('')}</section>
+    <section class="hc-panel"><h3>Essential Eight, indicative</h3><div class="hc-e8">${R.e8.map(c => `<div><span>${esc(c.name)}</span><span class="hc-pill hc-s-${c.status || 'none'}">${esc(c.status || 'Not assessed')}</span></div>`).join('')}</div><p class="hc-note" style="margin-top:10px">Based on your answers only; not a formal maturity assessment.</p></section>
+  </div>
+  <section class="hc-panel" style="margin-top:18px"><h3>Your priority fixes</h3><div class="hc-fixes">${top.length ? top.map((f, i) => `<div class="hc-fix ${f.critical ? 'crit' : ''}"><span class="n">${i + 1}</span><div><h4>${esc(f.title)}</h4><p>${esc(f.detail)}</p>
+    <div class="meta">${f.critical ? '<span class="c">Critical</span>' : ''}<span>${esc(f.effort)}</span>${f.service ? `<span>DNA Cyber: ${esc(f.service)}</span>` : ''}<span>You said: ${esc(f.answer)}</span>${f.guide ? `<a href="#${esc(f.guide)}">Open the step-by-step guide →</a>` : ''}</div></div></div>`).join('')
+    : '<p>No gaps found in your answers. Review these controls once a year.</p>'}</div>
+    ${rest.length ? `<h3 style="margin-top:22px;font-size:17px">Also worth doing</h3><ul class="hc-more">${rest.map(f => `<li>${esc(f.title)}${f.guide ? `<a href="#${esc(f.guide)}">Guide</a>` : ''}</li>`).join('')}</ul>` : ''}</section>
+  <section class="hc-cta"><div><h3>Want these gaps closed for you?</h3><p>DNA Cyber manages endpoint and email security, runs Cyber Security Audits and trains your staff. Call 02 9064 4400.</p></div><a class="btn pri" href="https://dnacyber.com.au/">Talk to DNA Cyber</a></section>
+  <p class="hc-disc">This self-assessment tool is based on your responses. It is general information, not a formal audit or a guarantee of security. The information you enter is not designed to leave your browser.</p></div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { const fg = $('hcRing'); if (fg) fg.style.strokeDashoffset = String(C * (1 - R.overall / 100)); V.querySelectorAll('.hc-arow .t i').forEach(i => i.style.width = i.dataset.w + '%'); }));
+}
+
+/* ---------- PDF (made in the browser with jsPDF) ---------- */
+let LOGO = null;
+async function logo() {
+  if (LOGO) return LOGO;
+  const b = await (await fetch('logo.png')).blob();
+  LOGO = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(b); });
+  return LOGO;
+}
+/* Standard PDF fonts cover Western European text only: swap typographic marks and drop anything else. */
+const pt = s => String(s ?? '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014]/g, '-').replace(/\u2026/g, '...').replace(/\u2022/g, '-').replace(/\u2192/g, '->').replace(/[^\x20-\x7E\xA0-\xFF]/g, '');
+const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+function buildPdf(img) {
+  const {jsPDF} = window.jspdf, d = new jsPDF({unit: 'mm', format: 'a4'}), W = 210, M = 16, CW = W - 2 * M;
+  const NAVY = '#061a3a', INK = '#1b2433', MUTE = '#5d6b82', LINE = '#dfe5ee', SOFT = '#f4f7fb', RED = '#c5221f', BLUE = '#1f8fc9';
+  const GCOL = {A: '#188038', B: '#3c8d2f', C: '#b06000', D: '#d4570f', F: '#c5221f'};
+  const fill = c => d.setFillColor(...hex(c)), ink = c => d.setTextColor(...hex(c)), font = (s, w) => { d.setFont('helvetica', w || 'normal'); d.setFontSize(s); };
+  const date = new Date().toLocaleDateString('en-AU', {day: 'numeric', month: 'long', year: 'numeric'});
+  let y = 0;
+  const ensure = h => { if (y + h > 278) { d.addPage(); y = 20; } };
+  const wrap = (t, w) => d.splitTextToSize(pt(t), w);
+
+  // Header band
+  fill(NAVY); d.rect(0, 0, W, 46, 'F'); fill('#0b2a6f'); d.rect(0, 44, W, 2, 'F');
+  if (img) d.addImage(img, 'PNG', M, 7, 58, 14);
+  ink('#ffffff'); font(18, 'bold'); d.text('Cyber Health Check report', M, 33);
+  ink('#cfe0ff'); font(9.5); d.text(pt([NAME || null, date, 'Ref ' + REF].filter(Boolean).join('   |   ')), M, 40);
+  y = 56;
+
+  // Grade block
+  fill(GCOL[R.grade]); d.roundedRect(M, y, 40, 34, 3, 3, 'F');
+  ink('#ffffff'); font(40, 'bold'); d.text(R.grade, M + 20, y + 20, {align: 'center'}); font(9.5, 'bold'); d.text(R.band, M + 20, y + 29, {align: 'center'});
+  let x = M + 48, ty = y + 7;
+  ink(INK); font(14, 'bold'); d.text(`Overall score ${Math.round(R.overall)} out of 100`, x, ty); ty += 6;
+  ink(MUTE); font(9); d.text(`${R.answered} of ${R.total} questions answered${IND ? '   |   ' + pt(IND) : ''}${TEAM ? '   |   ' + pt(TEAM) + ' staff' : ''}`, x, ty); ty += 6;
+  ink(INK); font(9.5);
+  const crit = R.fixes.filter(f => f.critical);
+  if (R.capped) { const l = wrap('Grade capped at C: at least one critical control is missing. Fixing it is the first priority.', CW - 48); d.text(l, x, ty); ty += l.length * 4.4 + 1; }
+  if (crit.length) { font(9.5, 'bold'); d.text('Critical gaps:', x, ty); font(9.5); const l = wrap(crit.map(f => f.title).join('; '), CW - 48 - 24); d.text(l, x + 24, ty); ty += l.length * 4.4 + 1; }
+  if (R.unsure) { ink(MUTE); font(8.5); const l = wrap(`${R.unsure} answer(s) were "Not sure" and scored as missing. DNA can confirm them for you.`, CW - 48); d.text(l, x, ty); ty += l.length * 4; }
+  y = Math.max(y + 34, ty) + 10;
+
+  // Areas
+  ink(INK); font(13, 'bold'); d.text('Score by area', M, y); y += 7;
+  for (const a of R.areas) {
+    font(10, 'bold'); ink(INK); d.text(pt(a.name), M, y + 3);
+    fill(LINE); d.roundedRect(M + 62, y, 96, 3.6, 1.8, 1.8, 'F');
+    if (a.score != null) { fill(a.score >= 70 ? '#19a34a' : a.score >= 50 ? '#e09b1a' : RED); d.roundedRect(M + 62, y, Math.max(2, 96 * a.score / 100), 3.6, 1.8, 1.8, 'F'); }
+    d.text(a.score == null ? '-' : String(Math.round(a.score)), M + CW, y + 3, {align: 'right'});
+    d.setDrawColor(...hex(LINE)); d.line(M, y + 6.5, M + CW, y + 6.5); y += 10;
+  }
+  y += 4;
+
+  // Essential Eight
+  ensure(70); ink(INK); font(13, 'bold'); d.text('Essential Eight, indicative', M, y); y += 5;
+  ink(MUTE); font(8.5); d.text('Based on your answers only. This is not a formal maturity assessment.', M, y); y += 5;
+  const SC = {Strong: '#188038', Partial: '#b06000', Weak: RED};
+  R.e8.forEach((c, i) => {
+    const cx = M + (i % 2) * (CW / 2 + 2), cy = y + Math.floor(i / 2) * 9, w = CW / 2 - 2;
+    fill(SOFT); d.roundedRect(cx, cy, w, 7.4, 1.5, 1.5, 'F');
+    ink(INK); font(9.5); d.text(pt(c.name), cx + 3, cy + 4.9);
+    ink(SC[c.status] || MUTE); font(9.5, 'bold'); d.text(c.status || 'Not assessed', cx + w - 3, cy + 4.9, {align: 'right'});
+  });
+  y += 4 * 9 + 6;
+
+  // Fixes
+  d.addPage(); y = 20;
+  ink(INK); font(18, 'bold'); d.text('Your priority fixes', M, y); y += 6;
+  ink(MUTE); font(9); d.text('Ordered by how much risk each one removes. Quick wins take under an hour; projects need planning.', M, y); y += 8;
+  const top = R.fixes.slice(0, 8), rest = R.fixes.slice(8);
+  top.forEach((f, i) => {
+    const title = wrap(`${i + 1}. ${f.title}`, CW - 40), det = wrap(f.detail, CW - 12);
+    const meta = [f.critical ? 'CRITICAL' : null, f.effort, f.service ? 'DNA Cyber can help: ' + f.service : null, 'Your answer: ' + f.answer].filter(Boolean).join('   |   ');
+    const h = 6 + title.length * 5 + det.length * 4.3 + 5 + (f.guide ? 5 : 0) + 3;
+    ensure(h);
+    fill(SOFT); d.rect(M, y, CW, h, 'F'); fill(f.critical ? RED : BLUE); d.rect(M, y, 1.4, h, 'F');
+    let yy = y + 6; ink(INK); font(11, 'bold'); d.text(title, M + 6, yy); yy += title.length * 5;
+    font(9.5); d.text(det, M + 6, yy); yy += det.length * 4.3 + 1;
+    ink(f.critical ? RED : MUTE); font(8.2, f.critical ? 'bold' : 'normal'); d.text(pt(meta), M + 6, yy); yy += 5;
+    if (f.guide) { const u = PORTAL_URL + '#' + f.guide; ink('#1f6fd0'); font(8.2); d.textWithLink('Step-by-step guide: ' + u, M + 6, yy, {url: u}); }
+    y += h + 4;
+  });
+  if (!top.length) { ink(INK); font(10); d.text('No gaps found in your answers. Keep reviewing these controls every year.', M, y); y += 10; }
+  if (rest.length) {
+    ensure(14); ink(INK); font(12, 'bold'); d.text('Also worth doing', M, y); y += 6;
+    for (const f of rest) { const l = wrap('- ' + f.title + ' (' + f.effort + ')', CW); ensure(l.length * 4.6 + 1); font(9.5); ink(INK); d.text(l, M, y); y += l.length * 4.6 + 1; }
+    y += 4;
+  }
+
+  // Close
+  ensure(40);
+  fill(NAVY); d.roundedRect(M, y, CW, 22, 3, 3, 'F');
+  ink('#ffffff'); font(11, 'bold'); d.text('Talk to DNA Cyber about closing these gaps', M + 6, y + 8);
+  ink('#cfe0ff'); font(9.5); d.text(wrap('Managed endpoint and email security, Cyber Security Audit, staff training and incident response. Call 02 9064 4400 or visit dnacyber.com.au.', CW - 12), M + 6, y + 14);
+  y += 28;
+  ink(MUTE); font(8); d.text(wrap('This self-assessment tool is based on your responses. It is general information, not a formal audit or a guarantee of security. The information you enter is not designed to leave your browser.', CW), M, y);
+
+  // Footers
+  const n = d.internal.getNumberOfPages();
+  for (let i = 1; i <= n; i++) {
+    d.setPage(i); d.setDrawColor(...hex(LINE)); d.line(M, 284, W - M, 284);
+    ink(MUTE); font(7.5); d.text('DNA Cyber, the cybersecurity division of DNA Chartered Accountants  |  02 9064 4400  |  dnacyber.com.au', M, 289);
+    d.text(`Page ${i} of ${n}`, W - M, 289, {align: 'right'});
+  }
+  d.setProperties({title: 'Cyber Health Check report', author: 'DNA Cyber', subject: 'Ref ' + REF});
+  return d;
+}
+
+async function downloadPdf() {
+  const msg = $('hcMsg'), btn = $('hcPdf'); msg.className = 'hc-msg'; msg.textContent = '';
+  btn.disabled = true;
+  try {
+    if (!window.jspdf?.jsPDF) await new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'vendor/jspdf.umd.min.js'; sc.onload = ok; sc.onerror = () => no(new Error('the PDF maker didn’t load')); document.head.appendChild(sc); });
+    let img = null; try { img = await logo(); } catch (e) {}
+    const doc = buildPdf(img);
+    const filename = `DNA-Cyber-Health-Check-${new Date().toISOString().slice(0, 10)}.pdf`;
+    const blob = doc.output('blob');
+    if (DL) {
+      try { await DL.save({filename, data: blob}); msg.textContent = 'Report saved.'; }
+      catch (err) { const c = err?.code; msg.className = c === 'declined' ? 'hc-msg' : 'hc-msg err';
+        msg.textContent = c === 'declined' ? 'Download cancelled.' : c === 'rate_limited' ? 'A save prompt is already open.' : c === 'host_unavailable' ? 'This app can’t save files. Open the page in a browser to download it.' : 'The download didn’t work here. Try again in a browser.'; }
+    } else {
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      msg.textContent = 'Report downloaded.';
+    }
+  } catch (e) { msg.className = 'hc-msg err'; msg.textContent = 'Couldn’t create the PDF: ' + (e.message || e); }
+  finally { btn.disabled = false; }
+}
+
+/* ---------- hooks for the portal page ---------- */
+window.DNA_HC = {
+  open,
+  /* hot-reload snapshot: answers and position only, never the business name */
+  snapshot: () => ({view: S.view === 'results' || S.view === 'scan' ? 'quiz' : S.view, area: S.area, answers: S.answers, open: !box.hidden}),
+  restore: d => { if (!d || typeof d !== 'object') return; if (d.answers && typeof d.answers === 'object') S.answers = d.answers; if (d.view === 'quiz') { S.view = 'quiz'; S.area = d.area | 0; } if (d.open) open(); },
+  _score: score
+};
+if (location.hash === '#' + HASH) open();
+}

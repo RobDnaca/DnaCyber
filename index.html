@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DNA Cyber safety guides</title>
+<meta name="claude:search" content="A catalogue of cyber safety guides from DNA Cyber, with a rotating 3D drum of guide cards, a scrolling list of every topic, and cards by category: devices and browsers, accounts and email, home and office network, messaging, scams and owner briefings. Clicking a card opens a full-screen player that walks through each step as cascading animated slides with simplified screen mock-ups, and links to a video guide where one exists. It also includes a business cyber health check: a 27-question self-assessment that runs in the browser and gives a grade, area scores, an Essential Eight view, prioritised fixes and a downloadable PDF report. Dark navy design with green and cyan accents, like a product menu or interactive how-to library.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link href="healthcheck.css" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050f24;--bg2:#0a1d44;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.12);--ink:#eef4ff;--mute:#a9bbd8;--blue:#2f7cf0;--cyan:#4fc3f7;--green:#22b25a;--red:#ff6b6b}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Poppins,Inter,system-ui,sans-serif;line-height:1.08;margin:0;font-weight:700}
+p{margin:0}a{color:inherit}img{max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s}
+.btn:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}
+.btn.pri{background:var(--green);border-color:var(--green);color:#fff}.btn.pri:hover{background:#1c9c4e}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;padding-block:12px;background:rgba(5,15,36,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.top img{height:40px;width:auto}
+.top nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.top nav a{padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}
+.top nav a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+@media(max-width:720px){.top nav a.hide-s{display:none}.top img{height:32px}}
+@media(max-width:480px){.top .wrap{flex-wrap:nowrap;gap:10px}.top nav a:not(.btn){display:none}.top nav .btn{padding:0 14px;font-size:14px}}
+</style>
+<header class="top band">
+  <div class="wrap">
+    <a href="#guides" aria-label="DNA Cyber Security guides home"><img src="logo.png" alt="DNA Cyber Security"></a>
+    <nav aria-label="Main">
+      <a href="#guides">Guides</a>
+      <a href="#how" class="hide-s">How it works</a>
+      <a href="#health-check" class="btn pri" data-hc>Business health check</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:
+ radial-gradient(900px 600px at 8% 0%,rgba(47,124,240,.35),transparent 60%),
+ radial-gradient(700px 520px at 95% 85%,rgba(34,178,90,.26),transparent 60%),
+ linear-gradient(170deg,#0b2660 0%,#06173a 55%,#050f24 100%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 70% at 60% 40%,#000,transparent);-webkit-mask-image:radial-gradient(70% 70% at 60% 40%,#000,transparent);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:min(620px,78vh)}
+.hero h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.015em;max-width:14ch}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);color:#cddaf2;margin-top:18px;max-width:52ch}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#bfe9ff;background:rgba(79,195,247,.12);border:1px solid rgba(79,195,247,.3);padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(34,178,90,.25)}
+.stat{margin-top:32px;display:flex;gap:16px;align-items:center;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);max-width:520px}
+.stat b{flex:none;white-space:nowrap;font:700 30px/1 Poppins,sans-serif;color:#fff}
+.stat span{font-size:14px;color:var(--mute)}
+.stat a{color:var(--cyan)}
+.hero .wrap{grid-template-columns:196px minmax(0,1fr) minmax(0,1.08fr)}
+.hero .wrap>div:nth-child(2){position:relative;z-index:2}
+/* topic rail */
+.rail-topics{align-self:stretch;display:flex;flex-direction:column;min-height:0;max-height:560px;border-right:1px solid var(--line);padding-right:14px}
+.rail-topics p{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:10px}
+.rt-list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:6px 4px 30px 0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent;mask-image:linear-gradient(to bottom,transparent,#000 22px,#000 calc(100% - 40px),transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22px,#000 calc(100% - 40px),transparent)}
+.rt{flex:none;display:flex;gap:8px;align-items:center;width:100%;min-height:40px;padding:7px 10px;border-radius:10px;text-align:left;font-size:13px;line-height:1.25;color:#c6d3ea;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);transition:background .2s,border-color .2s,color .2s}
+.rt i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--a)}
+.rt:hover{background:rgba(255,255,255,.09);color:#fff}
+.rt.rt-on{background:color-mix(in srgb,var(--a) 26%,#0a1d44);border-color:var(--a);color:#fff;font-weight:600;box-shadow:0 0 0 1px color-mix(in srgb,var(--a) 45%,transparent),0 0 22px color-mix(in srgb,var(--a) 30%,transparent)}
+.rt.rt-on i{width:9px;height:9px;box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 30%,transparent)}
+.rt.arrive{animation:rtArrive .9s ease-out}
+@keyframes rtArrive{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--a) 75%,transparent)}100%{box-shadow:0 0 0 10px color-mix(in srgb,var(--a) 0%,transparent),0 0 22px color-mix(in srgb,var(--a) 30%,transparent)}}
+/* rotating drum of guide cards */
+.drum{position:relative;height:550px;outline:none}
+.drum-stage{position:absolute;left:0;right:0;top:0;perspective:1300px;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.drum::before{content:"";position:absolute;left:12%;right:12%;bottom:46px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(79,195,247,.28),transparent);pointer-events:none}
+.drum .card{position:absolute;left:50%;top:50%;width:min(286px,52%);backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(160deg,#173468,#0b1d45);box-shadow:0 30px 70px rgba(0,0,0,.5);transition:none;will-change:transform,opacity;backface-visibility:hidden}
+.drum .card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#020817;opacity:var(--sh,0);pointer-events:none}
+.drum .card.front{border-color:color-mix(in srgb,var(--a) 80%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--a) 55%,transparent),0 0 48px color-mix(in srgb,var(--a) 34%,transparent),0 30px 70px rgba(0,0,0,.5)}
+.drum .card.front::before{opacity:1}
+.drum .card.arrive{animation:drArrive 1s ease-out}
+@keyframes drArrive{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--a) 70%,transparent),0 0 48px color-mix(in srgb,var(--a) 34%,transparent),0 30px 70px rgba(0,0,0,.5)}100%{box-shadow:0 0 0 18px color-mix(in srgb,var(--a) 0%,transparent),0 0 48px color-mix(in srgb,var(--a) 34%,transparent),0 30px 70px rgba(0,0,0,.5)}}
+.drum .card .now{position:absolute;top:16px;right:16px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--a);color:#06173a;opacity:0;transform:translateY(-4px);transition:opacity .35s,transform .35s}
+.drum .card.front .now{opacity:1;transform:none}
+.drum-ctl{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:14px}
+.drum-ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);display:grid;place-items:center}
+.drum-ctl button:hover{background:rgba(255,255,255,.14)}
+.drum-ctl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.drum-ctl span{font-size:14px;color:var(--mute);min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:1100px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rail-topics{grid-column:1/-1;order:3;max-height:none;border-right:0;padding-right:0}.rt-list{flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:4px 0 8px;mask-image:none;-webkit-mask-image:none}.rt{width:auto;white-space:nowrap}}
+@media(max-width:1100px){.drum .card{width:min(260px,52%)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.drum{height:560px}.drum .card{width:min(260px,62%)}}
+</style>
+<section class="hero band">
+  <div class="wrap">
+    <nav class="rail-topics" aria-label="All guide topics">
+      <p id="rtHead">All topics</p>
+      <div class="rt-list" id="rtList"></div>
+    </nav>
+    <div>
+      <span class="tag"><i></i>Free guides from DNA Cyber</span>
+      <h1>Cyber safety guides. Robust yet easy.</h1>
+      <p class="lead">Pick a card, follow the steps, strengthen your security posture. Don’t leave it open.</p>
+      <div class="acts">
+        <a class="btn pri" href="#guides">Browse the guides</a>
+        <button class="btn" type="button" data-hc>Take the business health check</button>
+        <button class="btn" type="button" id="heroVideo">Watch: Stop Google listening</button>
+      </div>
+      <div class="stat"><b>$55,400</b><span>Average self-reported cost of cybercrime for an Australian small business, ASD’s ACSC Annual Cyber Threat Report 2025–26 (<a href="https://business.gov.au/news/annual-cyber-threat-report-2025-26">source</a>)</span></div>
+    </div>
+    <div class="drum" id="drum" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured guides, use the arrow keys to rotate">
+      <div class="drum-stage" id="drumStage"></div>
+      <div class="drum-ctl"><button type="button" id="drPrev" aria-label="Previous guide"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><span id="drCount" aria-live="polite"></span><button type="button" id="drNext" aria-label="Next guide"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;text-align:left;padding:22px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden;isolation:isolate;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s;backdrop-filter:blur(8px)}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(380px circle at var(--mx,30%) var(--my,0%),color-mix(in srgb,var(--a) 34%,transparent),transparent 60%);opacity:.7;transition:opacity .3s}
+.cards .card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--a) 60%,transparent);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.card:hover::before{opacity:1}
+.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 20%,transparent);border:1px solid color-mix(in srgb,var(--a) 45%,transparent);color:var(--a)}
+.ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ccat{font-size:13px;font-weight:600;color:var(--a)}
+.card h3{font-size:21px;line-height:1.2}
+.card p{font-size:15px;color:#c6d3ea}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.meta span{font-size:13px;color:var(--mute);padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.06)}
+.cfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.vb{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--mute)}
+.vb svg{width:16px;height:16px;fill:currentColor}
+.vb.yes{color:#7ee2a5}
+.go{font-size:14px;font-weight:600;color:#fff}
+.soon{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:22px;border:1px dashed rgba(255,255,255,.2);background:rgba(255,255,255,.02)}
+.soon h4{font-size:15px;font-family:Inter,sans-serif;font-weight:600;color:var(--mute)}
+.soon ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.soon li{font-size:14.5px;color:#c6d3ea;display:flex;gap:10px;align-items:baseline}
+.soon li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--a);opacity:.8;transform:translateY(-2px)}
+.soon small{font-size:13px;color:var(--mute);margin-top:auto}
+</style>
+
+<style>
+#guides{background:linear-gradient(180deg,#050f24,#071735)}
+.ghead{display:flex;gap:20px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}
+.ghead h2{font-size:clamp(30px,3.6vw,42px)}
+.ghead p{color:var(--mute);margin-top:8px;max-width:60ch}
+.search{position:relative;width:min(100%,360px)}
+.search input{width:100%;height:48px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font-size:16px;padding:0 18px 0 46px}
+.search input::placeholder{color:#8ea3c6}
+.search svg{position:absolute;left:16px;top:14px;width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:28px;scrollbar-width:none}
+.chips button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--mute);font-weight:600;font-size:14.5px;transition:.2s}
+.chips button[aria-pressed=true]{background:#fff;color:#06173a;border-color:#fff}
+.cat{margin-bottom:44px}
+.cat[hidden]{display:none}
+.chead{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.chead h3{font-size:22px}
+.chead p{color:var(--mute);font-size:15px}
+.chead .n{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+.empty{color:var(--mute);padding:30px 0}
+@media(max-width:600px){.chead .n{margin-left:66px;width:100%}}
+</style>
+<section id="guides" class="band">
+  <div class="wrap">
+    <div class="ghead">
+      <div>
+        <h2>Guides by category</h2>
+        <p id="gcount">Every guide opens as step-by-step slides with the menu path and an animated screen. Video guides are being added one at a time.</p>
+      </div>
+      <label class="search" for="q"><span class="sr-only" style="position:absolute;left:-9999px">Search guides</span>
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search, e.g. WhatsApp or router" autocomplete="off">
+      </label>
+    </div>
+    <div class="chips" id="chips" role="toolbar" aria-label="Filter by category"></div>
+    <div id="cats"></div>
+    <p class="empty" id="empty" hidden>No guide matches that search.</p>
+  </div>
+</section>
+
+<section id="health" class="band">
+  <div class="wrap">
+    <div class="hc-promo">
+      <div>
+        <h2>Business health check</h2>
+        <p>Find out how exposed your business is in about six minutes. Answer 27 questions on logins, payments, devices, backups, network and readiness, and get a priority list of fixes linked to these guides.</p>
+        <ul>
+          <li>A grade from A to F, scores by area and an Essential Eight view</li>
+          <li>Fixes ranked by the risk they remove, critical gaps first</li>
+          <li>A DNA Cyber PDF report you can keep or forward</li>
+          <li>Private: it runs in your browser and nothing is sent to us</li>
+        </ul>
+        <div class="acts"><button class="btn pri" type="button" data-hc>Start the health check</button><span class="hc-note">Free · no sign-up</span></div>
+      </div>
+      <div class="hc-mini" aria-hidden="true">
+        <div class="g"><b>C</b><span>Elevated risk<small>Example result</small></span></div>
+        <div class="r"><span>Logins and access</span><b>75</b><i style="--w:75%;--c:#22b25a"></i></div>
+        <div class="r"><span>Email and payments</span><b>42</b><i style="--w:42%;--c:#ff6b6b"></i></div>
+        <div class="r"><span>Devices and software</span><b>63</b><i style="--w:63%;--c:#f0a92e"></i></div>
+        <div class="r"><span>Data and backups</span><b>58</b><i style="--w:58%;--c:#f0a92e"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#how{background:#071735;border-block:1px solid var(--line)}
+#how h2{font-size:clamp(28px,3.2vw,38px);margin-bottom:24px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.how div{padding:22px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.how b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(79,195,247,.15);color:var(--cyan);font:700 18px Poppins,sans-serif;margin-bottom:14px}
+.how h3{font-size:19px;margin-bottom:6px}
+.how p{color:var(--mute);font-size:15px}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="how" class="band">
+  <div class="wrap">
+    <h2>How the guides work</h2>
+    <div class="how">
+      <div><b>1</b><h3>Pick a card</h3><p>Choose the device, account or risk you want to fix. Each card shows the time needed and what you need to hand.</p></div>
+      <div><b>2</b><h3>Follow the steps</h3><p>The steps cascade in one by one, each with the menu path and an animated picture of the screen changing.</p></div>
+      <div><b>3</b><h3>Watch the video</h3><p>Where a video guide exists, play it inside the guide with Australian narration. More videos are on the way.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#contact{background:#050f24}
+.cta-band{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;padding:clamp(26px,4vw,48px);border-radius:28px;background:radial-gradient(600px 300px at 100% 100%,rgba(34,178,90,.4),transparent 70%),linear-gradient(135deg,#0d3a8f,#0a2259);border:1px solid rgba(255,255,255,.16)}
+.cta-band h2{font-size:clamp(28px,3.4vw,42px)}
+.cta-band p{color:#d4e2fb;margin-top:12px;max-width:56ch}
+.cta-band .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.cta-band .pills span{font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1)}
+.cta-band .pills span.g{background:var(--green)}
+.reach{display:grid;gap:12px;padding:22px;border-radius:20px;background:rgba(5,15,36,.45);border:1px solid rgba(255,255,255,.14)}
+.reach b{font:700 26px/1.1 Poppins,sans-serif}
+.reach span{color:#c6d3ea;font-size:15px}
+@media(max-width:860px){.cta-band{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contact" class="band">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Settings protect one device. We protect the whole business.</h2>
+        <p>Talk to DNA Cyber about endpoint and email security for every laptop, phone and mailbox in your team, managed for a fixed monthly fee and backed by a firm that understands your finances.</p>
+        <div class="pills"><span class="g">Endpoint security</span><span class="g">Email security</span><span>Cyber Security Audit</span><span>Staff awareness training</span><span>Incident response</span></div>
+      </div>
+      <div class="reach">
+        <span>Talk to us after your health check</span>
+        <b><a href="tel:+61290644400" style="text-decoration:none">02 9064 4400</a></b>
+        <span>Level 10, 109 Pitt Street, Sydney NSW</span>
+        <button class="btn pri" type="button" data-hc>Take the business health check</button>
+        <a class="btn" href="https://dnacyber.com.au/">Visit dnacyber.com.au</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{padding-bottom:40px;border-top:1px solid var(--line);background:#040c1d}
+footer .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+footer img{height:34px;width:auto}
+footer p{font-size:13.5px;color:var(--mute);max-width:70ch}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <img src="logo.png" alt="DNA Cyber Security">
+    <p>DNA Cyber is the cybersecurity division of DNA Chartered Accountants. Screens in these guides are simplified illustrations; menu names can differ by device, app version and brand. ISACA member · ACSC partner.</p>
+  </div>
+</footer>
+
+<style>
+.player{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(2,7,18,.78);backdrop-filter:blur(10px);opacity:0;transition:opacity .3s}
+.player[hidden]{display:none}
+.player.show{opacity:1}
+.pbox{position:relative;width:min(1200px,100%);height:min(860px,100%);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;border-radius:28px;overflow:hidden;background:radial-gradient(800px 500px at 0% 0%,rgba(47,124,240,.28),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(34,178,90,.2),transparent 60%),#06173a;border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 120px rgba(0,0,0,.6);transform:translateY(24px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.player.show .pbox{transform:none}
+.phead{display:flex;align-items:center;gap:14px;padding:16px 18px 12px 22px}
+.phead .ico{width:44px;height:44px;border-radius:14px;flex:none}
+.phead .ico svg{width:22px;height:22px}
+.phead small{display:block;font-size:13px;color:var(--a);font-weight:600}
+.phead h2{font-size:clamp(18px,2.2vw,24px)}
+.pacts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+.iconbtn:hover{background:rgba(255,255,255,.14)}
+.iconbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.pbar{height:4px;background:rgba(255,255,255,.08)}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .4s}
+.pbody{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:0}
+.rail{margin:0;padding:14px 10px;list-style:none;overflow-y:auto;border-right:1px solid var(--line)}
+.rail button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;font-size:14px;color:var(--mute);min-height:44px}
+.rail button b{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12.5px;background:rgba(255,255,255,.07)}
+.rail button:hover{background:rgba(255,255,255,.05);color:var(--ink)}
+.rail button[aria-current=step]{background:rgba(79,195,247,.12);color:#fff}
+.rail button[aria-current=step] b{background:var(--cyan);color:#06173a}
+.rail button.seen b{background:rgba(34,178,90,.3);color:#c9f5da}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0;height:100%}
+.deck::-webkit-scrollbar{display:none}
+.pfoot{display:flex;align-items:center;gap:10px;padding:12px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pfoot .cnt{font-size:14px;color:var(--mute);margin-right:auto}
+.pfoot .hint{font-size:12.5px;color:#8197bb;width:100%}
+.vid{position:absolute;inset:0;z-index:5;display:grid;grid-template-rows:auto minmax(0,1fr);background:#030a18}
+.vid[hidden]{display:none}
+.vid .vh{display:flex;align-items:center;gap:12px;padding:14px 18px}
+.vid .vh span{font-weight:600}
+.vid .vh button{margin-left:auto}
+.vid video{width:100%;height:100%;object-fit:contain;background:#000;min-height:0}
+@media(max-width:980px){.pbody{grid-template-columns:minmax(0,1fr)}.rail{display:none}}
+@media(max-width:460px){.pfoot .cnt{display:none}.pfoot{justify-content:flex-end;gap:8px}}
+@media(max-width:600px){.player{padding:0}.pbox{border-radius:0;height:100%}.pfoot .btn{padding:0 14px}.pfoot .hint,#pCat{display:none}.phead{padding:12px 12px 10px 14px}#pVideo{padding:0 14px}}
+</style>
+
+<style>
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3vw,44px);align-items:center;padding:clamp(18px,3vw,40px);overflow-y:auto}
+.slide .c{opacity:0;transform:translateY(22px) scale(.98);transition:opacity .55s,transform .65s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 95ms)}
+.slide.on .c{opacity:1;transform:none}
+.sl{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(79,195,247,.14);color:#bfe9ff;border:1px solid rgba(79,195,247,.28)}
+.slide h3{font-size:clamp(24px,3vw,36px);letter-spacing:-.01em}
+.slide h3.big{font-size:clamp(28px,3.6vw,44px)}
+.slide p{color:#cfdcf2;font-size:16.5px;max-width:56ch}
+.slide p.lead{font-size:18px;color:#fff}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font-size:14px;font-weight:600;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.chip:last-child{background:rgba(34,178,90,.2);border-color:rgba(34,178,90,.5);color:#d7f8e3}
+.chev{color:#7f95bb;font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:520px}
+.facts div{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.facts b{display:block;font:700 17px/1.2 Poppins,sans-serif}
+.facts span{font-size:13px;color:var(--mute)}
+.note{font-size:14px!important;color:var(--mute)!important}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.orb{position:relative;width:min(300px,70%);aspect-ratio:1;margin-inline:auto;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--a) 35%,transparent),transparent 70%)}
+.orb::before,.orb::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--a) 60%,transparent);animation:ring 2.8s ease-out infinite}
+.orb::after{animation-delay:1.4s}
+@keyframes ring{from{transform:scale(.7);opacity:1}to{transform:scale(1.25);opacity:0}}
+.orb svg{width:42%;height:42%;fill:none;stroke:var(--a);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.donebadge{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#19a34a,#2bd06a);box-shadow:0 18px 50px rgba(34,178,90,.45)}
+.donebadge svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.donelist{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.donelist li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;color:#dbe6f8}
+.donelist li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+.endcta{display:grid;gap:12px;padding:24px;border-radius:22px;background:linear-gradient(140deg,#0d3a8f,#0a2259);border:1px solid rgba(255,255,255,.18);max-width:440px;margin-inline:auto}
+.endcta img{height:42px;width:auto}
+.endcta h4{font-size:22px}
+.endcta p{font-size:15px!important}
+.endcta .tel{font:700 20px Poppins,sans-serif}
+@media(max-width:860px){.slide{grid-template-columns:minmax(0,1fr);align-items:start}.orb{width:min(200px,60%)}}
+</style>
+
+<style>
+.mock{--d:900ms;width:100%;max-width:480px;margin-inline:auto;background:#fff;color:#202124;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.1);font:14px/1.4 Inter,Roboto,Arial,sans-serif}
+.mock.phone{max-width:300px;border-radius:34px;border:8px solid #11151d;padding-bottom:10px}
+.mbar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#eceff3}
+.mbar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.mbar i+i{background:#febc2e}.mbar i+i+i{background:#28c840}
+.mbar span{margin-left:8px;font-size:12.5px;color:#4a4f57;font-weight:600}
+.murl{margin:0 12px 0;padding:6px 12px;border-radius:999px;background:#f1f3f4;font-size:12.5px;color:#3c4043;transform:translateY(-4px)}
+.pstat{display:flex;justify-content:space-between;padding:8px 16px 4px;font-size:12px;font-weight:600}
+.phead2{padding:8px 16px 10px;font-weight:700;font-size:16px;border-bottom:1px solid #eceff1}
+.mbody{padding:12px 14px;display:grid;gap:6px}
+.mt{font-size:13px;font-weight:600;color:#5f6368;padding:2px 4px}
+.mi{position:relative;padding:10px 12px;border-radius:10px;font-size:14px;transition:background .4s,color .4s;transition-delay:var(--d)}
+.slide.on .mi.pick{background:#e8f0fe;color:#1a56c4;font-weight:600}
+.cur{position:absolute;right:14px;top:50%;width:22px;height:22px;opacity:0;transform:translate(30px,20px);transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d) - 400ms)}
+.slide.on .cur{opacity:1;transform:translate(0,-30%)}
+.cur::after{content:"";position:absolute;left:-10px;top:-10px;width:40px;height:40px;border-radius:50%;border:2px solid #1a73e8;opacity:0}
+.slide.on .cur::after{animation:tap .7s var(--d) ease-out}
+@keyframes tap{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.2)}}
+.op{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;transition:background .4s;transition-delay:var(--d)}
+.op i{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:2px solid #80868b;position:relative;transition:border-color .3s;transition-delay:var(--d)}
+.op i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#1a73e8;transform:scale(0);transition:transform .35s;transition-delay:var(--d)}
+.op.o0 i{border-color:#1a73e8}.op.o0 i::after{transform:scale(1)}
+.slide.on .op.o0 i{border-color:#80868b}.slide.on .op.o0 i::after{transform:scale(0)}
+.slide.on .op.o1 i{border-color:#1a73e8}.slide.on .op.o1 i::after{transform:scale(1)}
+.slide.on .op.o1{background:#e6f4ea}
+.sw2{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;transition:background .4s;transition-delay:var(--d)}
+.sw2 div{flex:1}.sw2 b{display:block;font-weight:600;font-size:14px}.sw2 small{display:block;color:#5f6368;font-size:12.5px;margin-top:2px}
+.slide.on .sw2.fx{background:#e6f4ea}
+.sw{flex:none;width:44px;height:24px;border-radius:12px;background:#9aa0a6;position:relative;transition:background .35s;transition-delay:var(--d)}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .35s;transition-delay:var(--d)}
+.sw.s1{background:#1a73e8}.sw.s1::after{left:23px}
+.slide.on .sw.s0.flip{background:#1a73e8}.slide.on .sw.s0.flip::after{left:23px}
+.slide.on .sw.s1.flip{background:#9aa0a6}.slide.on .sw.s1.flip::after{left:3px}
+.ru{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:#f8f9fa;transition:background .4s,opacity .4s;transition-delay:var(--d)}
+.ru span{transition:color .4s;transition-delay:var(--d)}
+.ru em{position:relative;flex:none;font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#e6f4ea;color:#137333}
+.ru.bad em{background:#fde7e9;color:#b3261e}
+.ru em .b{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .3s;transition-delay:var(--d)}
+.ru.bad em .a{transition:opacity .3s;transition-delay:var(--d)}
+.slide.on .ru.bad{background:#fdecee}
+.slide.on .ru.bad>span{color:#9aa0a6;text-decoration:line-through}
+.slide.on .ru.bad em .a{opacity:0}.slide.on .ru.bad em .b{opacity:1}
+.li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:#f8f9fa;opacity:.5;transition:opacity .4s,background .4s;transition-delay:calc(var(--d) + var(--k) * 380ms)}
+.li i{flex:none;width:20px;height:20px;border-radius:6px;border:2px solid #9aa0a6;transition:background .3s,border-color .3s;transition-delay:calc(var(--d) + var(--k) * 380ms)}
+.slide.on .li{opacity:1;background:#e6f4ea}
+.slide.on .li i{background:#1e8e3e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat;border-color:#1e8e3e}
+.em{display:grid;gap:10px}
+.emh{padding:6px 4px 10px;border-bottom:1px solid #eceff1}
+.emh b{display:block;font-size:14px}.emh small{display:block;color:#5f6368;font-size:12.5px}
+.ems{font-weight:700;margin-top:6px}
+.emb{font-size:14px;line-height:1.55;padding:0 4px}
+.em mark{background:transparent;color:inherit;border-radius:4px;padding:0 2px;transition:background .4s,color .4s;transition-delay:var(--d)}
+.slide.on .em mark{background:#fde7e9;color:#b3261e;font-weight:600}
+.emf{display:flex;gap:6px;flex-wrap:wrap}
+.fl{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#b3261e;color:#fff;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;transition-delay:calc(var(--d) + 300ms + var(--k) * 260ms)}
+.slide.on .fl{opacity:1;transform:none}
+.ff{display:grid;gap:4px;padding:4px}
+.ff span{font-size:12.5px;color:#5f6368;font-weight:600}
+.ff .in{font-size:14px;color:#202124;padding:9px 12px;border:1px solid #dadce0;border-radius:8px;font-weight:400}
+.fb{justify-self:start;margin:6px 4px 2px;padding:9px 20px;border-radius:8px;background:#e8eaed;font-weight:600;transition:background .4s,color .4s;transition-delay:var(--d)}
+.slide.on .fb{background:#1a73e8;color:#fff}
+.warn{display:flex;gap:10px;align-items:flex-start;margin:4px;padding:10px 12px;border-radius:10px;background:#fef7e0;color:#8a4b00;font-weight:600;font-size:13.5px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;transition-delay:var(--d)}
+.slide.on .warn{opacity:1;transform:none}
+.fx2{position:relative;display:grid;gap:8px;padding:4px}
+.fx2 .old,.fx2 .new{padding:10px 12px;border-radius:8px;border:1px solid #dadce0;font-size:14px}
+.fx2 .old{transition:color .4s,background .4s;transition-delay:calc(var(--d) - 300ms)}
+.slide.on .fx2 .old{color:#9aa0a6;text-decoration:line-through;background:#fdecee}
+.fx2 .new{border-color:#1e8e3e;background:#e6f4ea;color:#137333;font-weight:600;opacity:0;transform:translateY(-8px);transition:opacity .4s,transform .4s;transition-delay:var(--d)}
+.slide.on .fx2 .new{opacity:1;transform:none}
+.mnote{font-size:12px;color:#5f6368;padding:2px 4px}
+</style>
+
+<div class="player" id="player" hidden role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <div class="pbox" id="pbox">
+    <div class="phead">
+      <span class="ico" id="pIco"></span>
+      <div><small id="pCat"></small><h2 id="pTitle"></h2></div>
+      <div class="pacts">
+        <button class="btn" type="button" id="pVideo">Watch video</button>
+        <button class="iconbtn" type="button" id="pClose" aria-label="Close guide"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="pbar"><i id="pProg"></i></div>
+    <div class="pbody">
+      <ol class="rail" id="pRail" aria-label="Steps"></ol>
+      <div class="deck" id="pDeck" tabindex="-1"></div>
+    </div>
+    <div class="pfoot">
+      <span class="cnt" id="pCount"></span>
+      <button class="btn" type="button" id="pPlay" aria-pressed="false">Auto-play</button>
+      <button class="btn" type="button" id="pPrev">Previous</button>
+      <button class="btn pri" type="button" id="pNext">Next</button>
+      <span class="hint">Screens are simplified illustrations; menu names can differ by device and version. Use the arrow keys to move between steps.</span>
+    </div>
+    <div class="vid" id="pVid" hidden>
+      <div class="vh"><span id="pVidT">Video guide</span><button class="btn" type="button" id="pVidBack">Back to the steps</button></div>
+      <video id="pV" controls playsinline preload="none" poster="poster.jpg"></video>
+    </div>
+  </div>
+</div>
+
+<script src="hc_questions.js"></script>
+<script src="hc_app.js"></script>
+<script src="guides.js"></script>
+<script>
+{
+const ICON={
+device:'<rect x="2.5" y="4" width="13" height="9.5" rx="1.5"/><path d="M1 17h16"/><rect x="18" y="7.5" width="5" height="12" rx="1.2"/><path d="M20 17.5h1"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+wifi:'<path d="M2 9a15 15 0 0 1 20 0M5.2 12.6a10.5 10.5 0 0 1 13.6 0M8.6 16.1a5.5 5.5 0 0 1 6.8 0"/><circle cx="12" cy="19.2" r="1"/>',
+chat:'<path d="M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9.5L5 20v-3.5H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z"/><path d="M8 9.5h8M8 12.5h5"/>',
+alert:'<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.3"/>',
+brief:'<path d="M12 3 4.5 6v5.5c0 4.8 3.2 8 7.5 9.5 4.3-1.5 7.5-4.7 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+const CURSOR='<svg class="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-6.2 1.3L16 20l-2.6 1.2-3.2-6.6L5 18z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+
+const CATS=window.DNA_CATS||[],G=window.DNA_GUIDES||[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const catOf=id=>CATS.find(c=>c.id===id);
+const $=id=>document.getElementById(id);
+
+const card=g=>{const c=catOf(g.cat);return `<button class="card" type="button" data-id="${g.id}" style="--a:${c.a}">
+<span class="ico">${svg(c.icon)}</span><span class="ccat">${esc(c.name)}</span><h3>${esc(g.title)}</h3><p>${esc(g.hook)}</p>
+<span class="meta"><span>${g.steps.length} steps</span><span>${g.mins} min</span><span>${esc(g.device)}</span></span>
+<span class="cfoot"><span class="vb ${g.video?'yes':''}">${PLAY}${g.video?'Video guide':'Video coming soon'}</span><span class="go">Open guide →</span></span></button>`};
+
+/* catalogue */
+const state={q:'',cat:'all',open:null,idx:0};
+$('chips').innerHTML=[{id:'all',name:`All ${G.length} guides`},...CATS].map(c=>`<button type="button" data-cat="${c.id}" aria-pressed="false">${esc(c.name)}</button>`).join('');
+/* hero: topic rail + rotating drum */
+const RAIL=$('rtList');
+RAIL.innerHTML=G.map(g=>`<button type="button" class="rt" data-rt="${g.id}" style="--a:${catOf(g.cat).a}"><i></i><span>${esc(g.title)}</span></button>`).join('');
+$('rtHead').textContent=`All ${G.length} topics`;
+RAIL.addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(b)openGuide(b.dataset.rt,0)});
+const DS=$('drumStage'),DRUM=$('drum'),N=G.length,START=Math.max(0,G.findIndex(g=>g.id==='chrome-listening'));
+DS.innerHTML=G.map(g=>card(g).replace('data-id=','data-gid=').replace('<span class="ico">','<span class="now">Now showing</span><span class="ico">')).join('');
+const DC=[...DS.children],STEP=40,RM=matchMedia('(prefers-reduced-motion: reduce)');
+let dCur=START,dTarget=START,dR=340,dRaf=0,dPaused=false,dTimer=0,railHover=false,lastFront=-1;
+const wrapD=x=>{let d=((x%N)+N)%N;if(d>N/2)d-=N;return d};
+function dLayout(){
+  /* radius large enough that side cards stay fully behind the front card */
+  /* cards stack by depth (front on top), so the side cards can tuck in close behind the front one */
+  const hw=(DC.find(c=>c.style.display!=='none')||DC[0]).offsetWidth/2||136;
+  dR=hw*1.75;
+  const front=((Math.round(dCur)%N)+N)%N;
+  DC.forEach((c,i)=>{
+    const d=wrapD(i-dCur),a=Math.abs(d);
+    if(a>1.9){if(c.style.display!=='none')c.style.display='none';return}
+    c.style.display='';
+    c.style.transform=`translate(-50%,-50%) translateZ(${-dR}px) rotateY(${d*STEP}deg) translateZ(${dR}px) scale(${1+.05*Math.max(0,1-a)})`;
+    c.style.opacity=String(a<=1?1-.22*a:Math.max(0,(1.9-a)/.9*.78));
+    c.style.setProperty('--sh',String(Math.min(.6,a*.42)));
+    c.style.zIndex=String(100-Math.round(a*10));
+    c.classList.toggle('front',i===front);
+    c.tabIndex=i===front?0:-1;
+  });
+  if(front!==lastFront){lastFront=front;$('drCount').textContent=`${front+1} / ${N}`;
+    const pulse=el=>{if(!el||RM.matches)return;el.classList.remove('arrive');void el.offsetWidth;el.classList.add('arrive')};
+    pulse(DC[front]);
+    RAIL.querySelectorAll('.rt.rt-on').forEach(b=>b.classList.remove('rt-on'));
+    const rb=RAIL.children[front];if(rb){rb.classList.add('rt-on');pulse(rb);
+      if(!railHover){const vertical=getComputedStyle(RAIL).flexDirection==='column';
+        /* bring the current topic into view only when it is outside the visible part of the list */
+        const rr=RAIL.getBoundingClientRect(),br=rb.getBoundingClientRect(),pad=28;
+        if(vertical){if(br.top<rr.top+pad)RAIL.scrollTo({top:RAIL.scrollTop-(rr.top+pad-br.top),behavior:'smooth'});else if(br.bottom>rr.bottom-pad*1.5)RAIL.scrollTo({top:RAIL.scrollTop+(br.bottom-(rr.bottom-pad*1.5)),behavior:'smooth'})}
+        else{if(br.left<rr.left||br.right>rr.right)RAIL.scrollTo({left:RAIL.scrollLeft+br.left-rr.left-pad,behavior:'smooth'})}}}}
+}
+function dTick(){
+  const diff=dTarget-dCur;
+  if(Math.abs(diff)<.002||RM.matches){dCur=dTarget;dLayout();dRaf=0;return}
+  dCur+=diff*.11;dLayout();dRaf=requestAnimationFrame(dTick);
+}
+function dGo(t){dTarget=t;if(!dRaf)dRaf=requestAnimationFrame(dTick)}
+function dAuto(){clearInterval(dTimer);if(RM.matches)return;dTimer=setInterval(()=>{if(!dPaused&&!document.hidden&&P.hidden)dGo(Math.round(dTarget)+1)},3400)}
+$('drPrev').addEventListener('click',()=>dGo(Math.round(dTarget)-1));
+$('drNext').addEventListener('click',()=>dGo(Math.round(dTarget)+1));
+DRUM.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();dGo(Math.round(dTarget)+1)}else if(e.key==='ArrowLeft'){e.preventDefault();dGo(Math.round(dTarget)-1)}else if(e.key==='Enter'&&e.target===DRUM){openGuide(G[lastFront].id,0)}});
+DRUM.addEventListener('pointerenter',()=>dPaused=true);DRUM.addEventListener('pointerleave',()=>dPaused=false);
+DRUM.addEventListener('focusin',()=>dPaused=true);DRUM.addEventListener('focusout',()=>dPaused=false);
+RAIL.addEventListener('pointerenter',()=>railHover=true);RAIL.addEventListener('pointerleave',()=>railHover=false);
+let dx0=null,dMoved=false;
+DS.addEventListener('pointerdown',e=>{dx0=e.clientX;dMoved=false});
+DS.addEventListener('pointermove',e=>{if(dx0!==null&&Math.abs(e.clientX-dx0)>8)dMoved=true});
+DS.addEventListener('pointerup',e=>{if(dx0===null)return;const dx=e.clientX-dx0;dx0=null;if(Math.abs(dx)>40)dGo(Math.round(dTarget)+(dx<0?1:-1))});
+DS.addEventListener('click',e=>{const c=e.target.closest('.card[data-gid]');if(!c||dMoved)return;const i=DC.indexOf(c),d=Math.round(wrapD(i-dCur));
+  if(d===0)openGuide(c.dataset.gid,0);else dGo(Math.round(dTarget)+d)});
+/* size the drum from its tallest card, with room for the 5% grow, the glow and the controls */
+function dMeasure(){let mx=0;DC.forEach(c=>{const was=c.style.display;c.style.display='';mx=Math.max(mx,c.offsetHeight);c.style.display=was});
+  const need=Math.ceil(mx*1.05+48);DS.style.height=need+'px';DRUM.style.height=(need+62)+'px';}
+let dW=0;const dRO=new ResizeObserver(()=>{const w=DRUM.clientWidth;if(w!==dW){dW=w;dMeasure()}dLayout()});dRO.observe(DRUM);
+dMeasure();dLayout();dAuto();document.fonts?.ready?.then(()=>{dMeasure();dLayout()});RM.addEventListener?.('change',dAuto);
+
+function renderCats(){
+  const q=state.q.trim().toLowerCase();let shown=0;
+  $('cats').innerHTML=CATS.map(c=>{
+    if(state.cat!=='all'&&state.cat!==c.id)return '';
+    const all=G.filter(g=>g.cat===c.id);
+    const live=all.filter(g=>!q||[g.title,g.hook,c.name,...g.steps.map(s=>s.t)].join(' ').toLowerCase().includes(q));
+    if(!live.length)return '';
+    shown++;
+    const vids=all.filter(g=>g.video).length;
+    return `<div class="cat" style="--a:${c.a}"><div class="chead"><span class="ico">${svg(c.icon)}</span><div><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p></div><span class="n">${all.length} guides${vids?` · ${vids} with video`:''}</span></div>
+    <div class="cards">${live.map(card).join('')}</div></div>`;
+  }).join('');
+  $('empty').hidden=shown>0;
+  for(const b of $('chips').children)b.setAttribute('aria-pressed',String(b.dataset.cat===state.cat));
+}
+
+/* mock screens */
+const MOCK={
+ menu:u=>`${u.title?`<div class="mt">${esc(u.title)}</div>`:''}${u.items.map(x=>`<div class="mi ${x===u.pick?'pick':''}">${esc(x)}${x===u.pick?CURSOR:''}</div>`).join('')}`,
+ radio:u=>`<div class="mt">${esc(u.label)}</div>${u.opts.map((o,i)=>`<div class="op ${i===u.from?'o0':''} ${i===u.to?'o1':''}"><i></i><span>${esc(o)}</span></div>`).join('')}`,
+ switch:u=>u.rows.map(r=>`<div class="sw2 ${r.from!==r.to?'fx':''}"><div><b>${esc(r.l)}</b><small>${esc(r.s)}</small></div><span class="sw ${r.from?'s1':'s0'} ${r.from!==r.to?'flip':''}"></span></div>`).join(''),
+ rules:u=>`<div class="mt">${esc(u.label)}</div>${u.items.map(r=>`<div class="ru ${r.ok?'':'bad'}"><span>${esc(r.l)}</span><em>${r.ok?esc(u.ok||'Yours'):`<span class="a">${esc(u.bad||'Unknown')}</span><span class="b">${esc(u.gone||'Deleted')}</span>`}</em></div>`).join('')}`,
+ list:u=>u.items.map((x,k)=>`<div class="li" style="--k:${k}"><i></i><span>${esc(x)}</span></div>`).join(''),
+ email:u=>`<div class="em"><div class="emh"><b>${u.from.replace(/<(?!\/?mark>)/g,'&lt;')}</b><small>Reply-to: ${esc(u.reply)}</small><div class="ems">${esc(u.subject)}</div></div><div class="emb">${u.body}</div><div class="emf">${u.flags.map((f,k)=>`<span class="fl" style="--k:${k}">${esc(f)}</span>`).join('')}</div></div>`,
+ form:u=>`${u.fields.map(f=>`<div class="ff"><span>${esc(f.l)}</span><span class="in">${esc(f.v)}</span></div>`).join('')}<span class="fb">${esc(u.button)}</span>`,
+ field:u=>`<div class="mt">${esc(u.label)}</div><div class="fx2"><span class="old">${esc(u.from)}</span><span class="new">${esc(u.to)}</span></div>`,
+ bank:u=>`<div class="mt">Add a new payee</div>${u.fields.map(f=>`<div class="ff"><span>${esc(f.l)}</span><span class="in">${esc(f.v)}</span></div>`).join('')}<div class="warn">${esc(u.warn)}</div>`
+};
+function mock(u,d){
+  const body=`<div class="mbody">${MOCK[u.type](u)}</div>`;
+  if(u.dev==='phone')return `<div class="mock phone" style="--d:${d}ms"><div class="pstat"><span>9:41</span><span>5G</span></div><div class="phead2">${esc(u.app)}</div>${body}</div>`;
+  return `<div class="mock" style="--d:${d}ms"><div class="mbar"><i></i><i></i><i></i><span>${esc(u.app)}</span></div>${u.url?`<div class="murl">${esc(u.url)}</div>`:''}${body}</div>`;
+}
+
+/* slides */
+function slides(g){
+  const c=catOf(g.cat),n=g.steps.length,out=[];
+  out.push(`<section class="slide" aria-label="Overview"><div class="sl">
+   <span class="c pill" style="--i:0">${esc(c.name)}</span>
+   <h3 class="c big" style="--i:1">${esc(g.title)}</h3>
+   <p class="c lead" style="--i:2">${esc(g.hook)}</p>
+   <p class="c" style="--i:3">${esc(g.why)}</p>
+   <div class="c facts" style="--i:4"><div><b>${g.mins} min</b><span>Time needed</span></div><div><b>${n}</b><span>Steps</span></div><div><b>${esc(g.device)}</b><span>You need</span></div></div>
+   ${g.note?`<p class="c note" style="--i:5">${esc(g.note)}</p>`:''}
+   <div class="c row" style="--i:6"><button class="btn pri" type="button" data-act="next">Start the steps</button>${g.video?`<button class="btn" type="button" data-act="video">${PLAY.replace('<svg','<svg width="16" height="16" fill="currentColor"')} Watch the video</button>`:''}</div>
+  </div><div class="c" style="--i:3"><div class="orb">${svg(c.icon)}</div></div></section>`);
+  g.steps.forEach((s,i)=>{
+    const p=s.path.length,d=(5+p)*95+650;
+    out.push(`<section class="slide" aria-label="Step ${i+1}"><div class="sl">
+     <span class="c pill" style="--i:0">Step ${i+1} of ${n}</span>
+     <h3 class="c" style="--i:1">${esc(s.t)}</h3>
+     <p class="c" style="--i:2">${esc(s.d)}</p>
+     <div class="crumbs">${s.path.map((x,k)=>`${k?`<span class="c chev" style="--i:${3+k}">›</span>`:''}<span class="c chip" style="--i:${3+k}">${esc(x)}</span>`).join('')}</div>
+    </div><div class="c" style="--i:${4+p}">${mock(s.ui,d)}</div></section>`);
+  });
+  const dones=g.steps.map(s=>s.done).filter(Boolean);
+  out.push(`<section class="slide" aria-label="Finished"><div class="sl">
+   <div class="c donebadge" style="--i:0"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+   <h3 class="c big" style="--i:1">${g.doneTitle?esc(g.doneTitle):'You’re done'}</h3>
+   <ul class="c donelist" style="--i:2">${dones.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+   <div class="c row" style="--i:3">${g.video?`<button class="btn pri" type="button" data-act="video">Watch the video guide</button>`:`<span class="vb">${PLAY}Video guide coming soon</span>`}<button class="btn" type="button" data-act="restart">Start again</button><button class="btn" type="button" data-act="close">All guides</button></div>
+  </div><div class="c" style="--i:3"><div class="endcta"><img src="logo.png" alt="DNA Cyber Security"><h4>Protect the whole business</h4><p>These settings protect one device or account. DNA Cyber manages endpoint and email security for every device and mailbox in your team.</p><span class="tel">02 9064 4400</span><a class="btn pri" href="https://dnacyber.com.au/">Talk to DNA Cyber</a></div></div></section>`);
+  return out.join('');
+}
+
+/* player */
+const P=$('player'),deck=$('pDeck');let cur=null,timer=null,lastFocus=null,watch=null;
+function railHtml(g){const items=['Overview',...g.steps.map(s=>s.t),g.doneTitle||'Done'];return items.map((t,i)=>`<li><button type="button" data-go="${i}"><b>${i===0?'•':i===items.length-1?'✓':i}</b><span>${esc(t)}</span></button></li>`).join('')}
+function openGuide(id,idx,video){
+  const g=G.find(x=>x.id===id);if(!g)return;
+  cur=g;state.open=id;lastFocus=document.activeElement;
+  const c=catOf(g.cat);
+  $('pbox').style.setProperty('--a',c.a);
+  $('pIco').innerHTML=svg(c.icon);$('pCat').textContent=c.name;$('pTitle').textContent=g.title;
+  $('pVideo').hidden=!g.video;
+  $('pRail').innerHTML=railHtml(g);
+  deck.innerHTML=slides(g);
+  P.hidden=false;document.body.style.overflow='hidden';
+  requestAnimationFrame(()=>{P.classList.add('show');go(idx||0,'auto');$('pClose').focus({preventScroll:true});if(video)showVideo()});
+  watch?.disconnect();
+  watch=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6)activate([...deck.children].indexOf(e.target))},{root:deck,threshold:[.6]});
+  for(const s of deck.children)watch.observe(s);
+  try{if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}catch(e){}
+}
+function activate(i){
+  if(i<0)return;state.idx=i;const all=[...deck.children];
+  all.forEach((s,k)=>s.classList.toggle('on',k===i));
+  [...$('pRail').querySelectorAll('button')].forEach((b,k)=>{if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');if(k<i)b.classList.add('seen')});
+  $('pProg').style.width=(i/(all.length-1)*100)+'%';
+  $('pCount').textContent=i===0?'Overview':i===all.length-1?'Finished':`Step ${i} of ${all.length-2}`;
+  $('pPrev').disabled=i===0;$('pNext').textContent=i===all.length-1?'Close':'Next';
+}
+function go(i,behavior){const s=deck.children[i];if(!s)return;deck.scrollTo({left:s.offsetLeft,behavior:behavior||'smooth'});if(behavior==='auto')activate(i)}
+function stopPlay(){clearInterval(timer);timer=null;$('pPlay').setAttribute('aria-pressed','false');$('pPlay').textContent='Auto-play'}
+function closeGuide(){
+  stopPlay();hideVideo();P.classList.remove('show');document.body.style.overflow='';state.open=null;
+  setTimeout(()=>{P.hidden=true;deck.innerHTML=''},300);watch?.disconnect();
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  lastFocus?.focus?.({preventScroll:true});
+}
+function showVideo(){if(!cur?.video)return;stopPlay();const v=$('pV');if(!v.getAttribute('src'))v.src=cur.video;$('pVidT').textContent='Video guide: '+cur.title;$('pVid').hidden=false;v.play?.().catch(()=>{})}
+function hideVideo(){const v=$('pV');v.pause?.();$('pVid').hidden=true}
+
+$('pClose').addEventListener('click',closeGuide);
+$('pVideo').addEventListener('click',showVideo);
+$('pVidBack').addEventListener('click',hideVideo);
+$('pPrev').addEventListener('click',()=>{stopPlay();go(state.idx-1)});
+$('pNext').addEventListener('click',()=>{stopPlay();state.idx>=deck.children.length-1?closeGuide():go(state.idx+1)});
+$('pPlay').addEventListener('click',()=>{
+  if(timer){stopPlay();return}
+  $('pPlay').setAttribute('aria-pressed','true');$('pPlay').textContent='Pause';
+  if(state.idx>=deck.children.length-1)go(0);
+  timer=setInterval(()=>{if(state.idx>=deck.children.length-1){stopPlay();return}go(state.idx+1)},5200);
+});
+$('pRail').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){stopPlay();go(+b.dataset.go)}});
+deck.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='next')go(state.idx+1);else if(a==='video')showVideo();else if(a==='close')closeGuide();else if(a==='restart')go(0)});
+P.addEventListener('click',e=>{if(e.target===P)closeGuide()});
+document.addEventListener('keydown',e=>{
+  if(P.hidden)return;
+  if(e.key==='Escape'){if(!$('pVid').hidden)hideVideo();else closeGuide()}
+  else if(!$('pVid').hidden)return;
+  else if(e.key==='ArrowRight'){e.preventDefault();stopPlay();go(Math.min(state.idx+1,deck.children.length-1))}
+  else if(e.key==='ArrowLeft'){e.preventDefault();stopPlay();go(Math.max(state.idx-1,0))}
+  else if(e.key==='Tab'){const f=[...P.querySelectorAll('button:not([disabled]):not([hidden]),a[href],video[controls]')].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f.at(-1);if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+});
+deck.addEventListener('pointerdown',stopPlay);
+deck.addEventListener('wheel',stopPlay,{passive:true});
+
+/* catalogue events */
+document.addEventListener('click',e=>{const c=e.target.closest('.card[data-id]');if(c)openGuide(c.dataset.id,0)});
+document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;state.cat=b.dataset.cat;renderCats()});
+$('q').addEventListener('input',e=>{state.q=e.target.value;renderCats()});
+$('heroVideo').addEventListener('click',()=>openGuide('chrome-listening',0,true));
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(G.some(g=>g.id===id)&&state.open!==id)openGuide(id,0)});
+
+/* boot with hot-reload state */
+const H=window.claude?.hot;
+H?.snapshot?.(()=>({q:state.q,cat:state.cat,open:state.open,idx:state.idx,hc:window.DNA_HC?.snapshot?.()}));
+function start(d){
+  if(d&&typeof d==='object'){if(typeof d.q==='string')state.q=d.q;if(typeof d.cat==='string')state.cat=d.cat}
+  $('q').value=state.q;renderCats();
+  if(d?.hc)window.DNA_HC?.restore?.(d.hc);
+  const h=location.hash.slice(1);
+  if(G.some(g=>g.id===h))openGuide(h,0);
+  else if(d?.open&&G.some(g=>g.id===d.open))openGuide(d.open,d.idx|0);
+}
+H?.ready?H.ready(start):start(H?.data??{});
+}
+</script>
+</body>
+</html>
