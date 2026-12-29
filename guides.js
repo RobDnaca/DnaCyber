@@ -92,7 +92,7 @@ window.DNA_GUIDES=[
 {id:'invoice-fraud',cat:'scams',title:'The invoice looks real. The bank account isn’t.',hook:'Spot payment-redirection fraud and stop it with one simple rule: call back on a number you already have.',
  why:'Criminals get into a supplier’s mailbox, or yours, wait for a real invoice, then send a copy with new bank details. The email looks right because it sits inside a real conversation.',
  mins:4,device:'Anyone who pays bills',doneTitle:'Your payment rules',
- steps:[
+ video:'reel02.mp4',steps:[
  {t:'Treat new bank details as a red flag',d:'Any email that changes where you pay is suspicious until you have checked it, however familiar the sender looks.',path:['Inbox','New message'],done:'Bank-detail changes are always checked',
   ui:{dev:'desk',app:'Mail',type:'email',from:'Accounts · Northline Supplies <accounts@northlinesupplies.com.au>',reply:'accounts@northlinesupplies.com.au',subject:'Updated bank details for invoice INV-20418 (example)',body:'Hi, please note <mark>our bank account has changed</mark>. The new details are below. Kindly <mark>pay today</mark> to avoid <mark>late fees</mark>.',flags:['Changed bank details','Pressure to pay today','Threat of fees']}},
  {t:'Check the real sender',d:'Open the full address and the reply-to address. Look for one changed letter or an extra word, such as northIine (with a capital i) or a different ending.',path:['Message','Sender details'],done:'Sender and reply-to checked',
