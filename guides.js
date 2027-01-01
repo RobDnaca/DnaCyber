@@ -33,7 +33,7 @@ window.DNA_GUIDES=[
 {id:'email-forwarding',cat:'accounts',title:'The backdoor hackers leave behind',hook:'Find and remove the hidden forwarding rules attackers add to Outlook and Gmail so they can keep reading your email.',
  why:'After breaking into a mailbox, attackers often add a forwarding rule or filter so they keep receiving your mail after you change the password. Fake invoices are then sent from inside real conversations.',
  mins:5,device:'Outlook or Gmail on a computer',
- steps:[
+ video:'reel10.mp4',steps:[
  {t:'Open Outlook settings',d:'In Outlook on the web or the new Outlook, click the gear icon at the top right, then choose Mail.',path:['Outlook','Settings','Mail'],
   ui:{dev:'desk',app:'Outlook',url:'outlook.office.com/mail',type:'menu',title:'Settings',items:['Accounts','General','Mail','Calendar','People','Copilot'],pick:'Mail'}},
  {t:'Switch off unknown forwarding',d:'Open Forwarding. If forwarding is on to an address you don’t recognise, turn it off and save.',path:['Mail','Forwarding'],done:'Outlook forwarding checked and switched off',
@@ -54,7 +54,7 @@ window.DNA_GUIDES=[
  why:'Many routers leave the factory with a shared admin password, WPS switched on and old firmware. Anyone on your Wi-Fi, and sometimes anyone on the internet, can try those doors.',
  note:'Menu names differ between router brands. Look for the same words in your router’s menus.',
  mins:10,device:'Computer or phone on your Wi-Fi',
- steps:[
+ video:'reel05.mp4',steps:[
  {t:'Log in to your router',d:'Type the router’s address into a browser. It is printed on the router’s label, often 192.168.0.1 or 192.168.1.1, along with the admin login.',path:['Browser','192.168.1.1','Log in'],
   ui:{dev:'desk',app:'Router admin',url:'http://192.168.1.1',type:'form',fields:[{l:'Username',v:'admin'},{l:'Password',v:'••••••••'}],button:'Log in'}},
  {t:'Change the admin password',d:'Open Administration or System, then the admin password. Replace the factory password with a long, unique one and keep it in your password manager.',path:['Administration','Admin password'],done:'Router admin password changed',
@@ -74,7 +74,7 @@ window.DNA_GUIDES=[
 {id:'whatsapp-takeover',cat:'messaging',title:'WhatsApp account takeover in one text',hook:'Turn on two-step verification, control who adds you to groups and log out devices you don’t know.',
  why:'Most WhatsApp takeovers start with a message asking for the 6-digit code WhatsApp just sent you. With that code, someone can register your number on their phone and message your contacts as you.',
  mins:3,device:'Your phone',
- steps:[
+ video:'reel04.mp4',steps:[
  {t:'Turn on two-step verification',d:'Tap Turn on, choose a 6-digit PIN you don’t use anywhere else, and add an email address so you can reset it.',path:['Settings','Account','Two-step verification'],done:'Two-step verification PIN set',
   ui:{dev:'phone',app:'Two-step verification',type:'switch',rows:[{l:'Two-step verification',s:'Ask for your PIN when your number is registered again',from:false,to:true}]}},
  {t:'Add a passkey if offered',d:'If your app shows Passkeys under Account, create one. You then confirm sign-ins with your face, fingerprint or screen lock instead of a text code.',path:['Settings','Account','Passkeys'],done:'Passkey added (where offered)',
@@ -110,7 +110,7 @@ window.DNA_GUIDES=[
 {id:'breach-first-hour',cat:'briefings',title:'The first hour after a breach',hook:'What to do, in order, when you think your business has been hacked: isolate, call, report, secure.',
  why:'The first hour decides how much you lose. Acting in the right order keeps money recoverable, evidence intact and your reporting duties on track.',
  mins:5,device:'Owners and managers',doneTitle:'Your first-hour plan',
- steps:[
+ video:'reel14.mp4',steps:[
  {t:'Don’t pay, don’t wipe',d:'Hold off replying to the attacker or paying anything, and don’t reinstall devices: you would destroy the evidence.',path:['First minutes'],done:'Nothing paid, nothing wiped',
   ui:{dev:'desk',app:'First minutes',type:'list',items:['Don’t reply to the attacker or pay yet','Don’t wipe or reinstall the device','Write down what you saw and when']}},
  {t:'Isolate affected devices',d:'Cut the device off from the network but leave it switched on.',path:['Device','Network'],done:'Affected devices isolated',
@@ -138,7 +138,7 @@ window.DNA_GUIDES.push(
  why:'Apps collect permissions over time and few people check them again. Android keeps a log of which apps used the microphone, camera and location, and you can switch any of them off in a few taps.',
  note:'Menu names differ slightly between Pixel, Samsung and other Android phones. Search Settings for “Privacy dashboard” if you can’t find it.',
  mins:4,device:'Android phone',
- steps:[
+ video:'reel28.mp4',steps:[
  {t:'Open the Privacy dashboard',d:'Open Settings, then Security & privacy, then Privacy, and tap Privacy dashboard. On Samsung it is called “Permissions used in last 24 hours”.',path:['Settings','Security & privacy','Privacy dashboard'],
   ui:{dev:'phone',app:'Privacy dashboard',type:'menu',title:'Used in the last 24 hours',items:['Location · 6 apps','Camera · 2 apps','Microphone · 4 apps','See other permissions'],pick:'Microphone · 4 apps'}},
  {t:'Look for apps you didn’t expect',d:'The timeline shows each app and when it used the mic. A call or video app is normal; a torch, game or wallpaper app is not.',path:['Privacy dashboard','Microphone'],done:'Microphone use checked',
@@ -154,7 +154,7 @@ window.DNA_GUIDES.push(
 {id:'iphone-privacy-report',cat:'devices',title:'Which apps are watching you?',hook:'Turn on the iPhone App Privacy Report, remove access you didn’t mean to give, and stop apps asking to track you.',
  why:'iPhone apps ask for the microphone, camera, contacts and location once, and keep that access. The App Privacy Report shows what each app has used in the last seven days.',
  mins:4,device:'iPhone',
- steps:[
+ video:'reel34.mp4',steps:[
  {t:'Turn on App Privacy Report',d:'Open Settings, tap Privacy & Security, scroll to the bottom and tap App Privacy Report, then Turn On App Privacy Report.',path:['Settings','Privacy & Security','App Privacy Report'],done:'App Privacy Report on',
   ui:{dev:'phone',app:'App Privacy Report',type:'switch',rows:[{l:'App Privacy Report',s:'Records data and sensor access for 7 days',from:false,to:true}]}},
  {t:'Check data and sensor access',d:'Come back after a day or two. Look under Data & Sensor Access for apps using the microphone, camera, contacts or photos when they have no reason to.',path:['App Privacy Report','Data & Sensor Access'],done:'Data and sensor access reviewed',
@@ -187,7 +187,7 @@ window.DNA_GUIDES.push(
  why:'One-time codes from your bank, email and myGov often pop up on the lock screen. Anyone holding the phone can read them and use them to reset your passwords.',
  note:'Android menus vary by brand. Search Settings for “lock screen notifications” if the path differs.',
  mins:2,device:'iPhone or Android',
- steps:[
+ video:'reel15.mp4',steps:[
  {t:'iPhone: show previews only when unlocked',d:'Open Settings, tap Notifications, then Show Previews, and choose When Unlocked. Face ID still shows previews to you.',path:['Settings','Notifications','Show Previews'],done:'iPhone previews hidden on the lock screen',
   ui:{dev:'phone',app:'Show Previews',type:'radio',label:'Show previews',opts:['Always','When Unlocked','Never'],from:0,to:1}},
  {t:'Android (Pixel): hide sensitive content',d:'Open Settings, tap Notifications, and switch off Sensitive notifications. Notifications still arrive, but their text is hidden until you unlock.',path:['Settings','Notifications','Sensitive notifications'],done:'Pixel sensitive notifications hidden',
@@ -201,7 +201,7 @@ window.DNA_GUIDES.push(
 {id:'stolen-device',cat:'devices',title:'Phone stolen at the pub: settings that save you',hook:'Turn on iPhone Stolen Device Protection and Android Theft protection before you ever need them.',
  why:'Thieves who watch you type your passcode can change your Apple or Google password and lock you out of your accounts in minutes. These settings add face or fingerprint checks and a delay away from home.',
  mins:4,device:'iPhone or Android',
- steps:[
+ video:'reel22.mp4',steps:[
  {t:'iPhone: turn on Stolen Device Protection',d:'Open Settings, tap Face ID & Passcode, enter your passcode, and switch on Stolen Device Protection.',path:['Settings','Face ID & Passcode','Stolen Device Protection'],done:'Stolen Device Protection on',
   ui:{dev:'phone',app:'Face ID & Passcode',type:'switch',rows:[{l:'Stolen Device Protection',s:'Face ID needed for passwords and key changes away from familiar places',from:false,to:true}]}},
  {t:'iPhone: require the delay everywhere',d:'Under Require Security Delay, choose Always. Big changes then wait an hour wherever you are.',path:['Stolen Device Protection','Require Security Delay'],done:'Security delay set to Always',
@@ -217,7 +217,7 @@ window.DNA_GUIDES.push(
 {id:'lost-phone',cat:'devices',title:'Lost phone? Lock and wipe it in 2 minutes',hook:'Make sure Find My and Find Hub are on now, and know exactly what to do the moment a phone goes missing.',
  why:'A lost phone holds your email, banking apps and one-time codes. Locking it quickly and, if needed, erasing it keeps that out of someone else’s hands.',
  mins:3,device:'iPhone or Android, plus another device',
- steps:[
+ video:'reel09.mp4',steps:[
  {t:'iPhone: check Find My is on',d:'Open Settings, tap your name, then Find My, then Find My iPhone. Switch on Find My iPhone, Find My network and Send Last Location.',path:['Settings','Your name','Find My'],done:'Find My iPhone on',
   ui:{dev:'phone',app:'Find My iPhone',type:'switch',rows:[{l:'Find My iPhone',s:'Locate, lock or erase this iPhone',from:true,to:true},{l:'Send Last Location',s:'Sends the location when the battery is low',from:false,to:true}]}},
  {t:'Android: check Find Hub is on',d:'Search Settings for Find Hub (formerly Find My Device) and make sure it is switched on.',path:['Settings','Search: Find Hub'],done:'Find Hub on',
@@ -233,7 +233,7 @@ window.DNA_GUIDES.push(
 {id:'android-unknown-apps',cat:'devices',title:'The one Android switch that blocks fake apps',hook:'Stop apps installing from outside the Play Store and make sure Play Protect is scanning your phone.',
  why:'Scam texts and fake “parcel tracking” or “bank security” links trick people into installing apps from outside the Play Store. Blocking those installs stops most of them.',
  mins:3,device:'Android phone',
- steps:[
+ video:'reel25.mp4',steps:[
  {t:'Check Play Protect is on',d:'Open the Play Store, tap your profile picture, then Play Protect, then the settings gear. Switch on Scan apps with Play Protect.',path:['Play Store','Profile','Play Protect'],done:'Play Protect scanning',
   ui:{dev:'phone',app:'Play Protect',type:'switch',rows:[{l:'Scan apps with Play Protect',s:'Checks apps for harmful behaviour',from:false,to:true},{l:'Improve harmful app detection',s:'Sends unknown apps to Google for checking',from:false,to:true}]}},
  {t:'Block installs from other apps',d:'Open Settings, then Apps, then Special app access, then Install unknown apps. Switch off Allow from this source for every app listed. Samsung phones can also turn on Auto Blocker in Security and privacy.',path:['Settings','Apps','Special app access','Install unknown apps'],done:'Unknown-app installs blocked',
@@ -264,7 +264,7 @@ window.DNA_GUIDES.push(
  why:'Your mobile number receives bank and email codes. A SIM PIN stops someone using your SIM in another phone, and an account password with your carrier makes it harder to port or swap your number.',
  note:'Wrong PIN three times locks the SIM until you enter the PUK. Get your PUK from your carrier before you start.',
  mins:4,device:'iPhone or Android',
- steps:[
+ video:'reel06.mp4',steps:[
  {t:'Get your default PIN and PUK',d:'Find the default SIM PIN and the PUK on your carrier’s website, in its app or on the card your SIM came in.',path:['Carrier app','SIM details'],done:'PIN and PUK found',
   ui:{dev:'phone',app:'Before you start',type:'list',items:['Default SIM PIN from your carrier','PUK code from your carrier’s app or account','A new 4 to 8 digit PIN you will remember']}},
  {t:'iPhone: turn on SIM PIN',d:'Open Settings, tap Mobile Service (or Mobile Data), tap your SIM, then SIM PIN. Switch it on and enter the default PIN.',path:['Settings','Mobile Service','SIM PIN'],done:'iPhone SIM PIN on',
@@ -280,7 +280,7 @@ window.DNA_GUIDES.push(
 {id:'webcam-check',cat:'devices',title:'Is your webcam on right now?',hook:'See which apps can use your camera and microphone on Windows and Mac, and switch off the ones that shouldn’t.',
  why:'Desktop apps and browsers collect camera and microphone access just like phone apps. Both Windows and Mac let you see and remove that access in one place.',
  mins:4,device:'Windows or Mac computer',
- steps:[
+ video:'reel31.mp4',steps:[
  {t:'Windows: review camera access',d:'Open Settings, then Privacy & security, then Camera. Switch off apps that don’t need the camera.',path:['Settings','Privacy & security','Camera'],done:'Windows camera access reviewed',
   ui:{dev:'desk',app:'Settings',url:'Privacy & security › Camera',type:'switch',rows:[{l:'Let apps access your camera',s:'Master switch',from:true,to:true},{l:'Microsoft Teams',s:'Video calls',from:true,to:true},{l:'Photo editor',s:'Has no reason to use the camera',from:true,to:false}]}},
  {t:'Windows: review microphone access',d:'Go back and open Microphone. The Recent activity list shows which apps used it recently.',path:['Privacy & security','Microphone'],done:'Windows microphone access reviewed',
@@ -313,7 +313,7 @@ window.DNA_GUIDES.push(
  why:'Ransomware works by encrypting your files. Windows has a built-in feature that blocks untrusted apps from changing files in your protected folders, but it is switched off by default.',
  note:'If you use a different antivirus product, it may manage these settings instead. Ask DNA Cyber if unsure.',
  mins:4,device:'Windows 10 or 11',
- steps:[
+ video:'reel19.mp4',steps:[
  {t:'Open Windows Security',d:'Click Start, type Windows Security and open it. Choose Virus & threat protection.',path:['Start','Windows Security','Virus & threat protection'],
   ui:{dev:'desk',app:'Windows Security',type:'menu',items:['Home','Virus & threat protection','Account protection','Firewall & network protection','App & browser control','Device security'],pick:'Virus & threat protection'}},
  {t:'Switch on Controlled folder access',d:'Scroll to Ransomware protection, click Manage ransomware protection, and switch on Controlled folder access.',path:['Virus & threat protection','Manage ransomware protection'],done:'Controlled folder access on',
@@ -362,7 +362,7 @@ window.DNA_GUIDES.push(
 {id:'passkeys',cat:'accounts',title:'Passkeys in 60 seconds',hook:'Replace passwords with passkeys on your Google and Microsoft accounts: nothing to remember and nothing to phish.',
  why:'A passkey signs you in with your face, fingerprint or screen lock. It only works on the real website, so a fake login page can’t steal it.',
  mins:3,device:'Phone or computer',
- steps:[
+ video:'reel08.mp4',steps:[
  {t:'What a passkey is',d:'A passkey lives on your phone, computer or password manager and is unlocked by you.',path:['Passkeys'],done:'You know how passkeys work',
   ui:{dev:'phone',app:'Passkeys',type:'list',items:['Unlocked with face, fingerprint or PIN','Can’t be typed into a fake website','Synced by Apple, Google or your password manager']}},
  {t:'Google: create a passkey',d:'Go to myaccount.google.com, choose Security, then Passkeys and security keys, and click Create a passkey.',path:['Google Account','Security','Passkeys and security keys'],done:'Google passkey created',
@@ -378,7 +378,7 @@ window.DNA_GUIDES.push(
 {id:'m365-authenticator',cat:'accounts',title:'Lock down Microsoft 365 with an app, not SMS',hook:'Move your Microsoft 365 sign-in from text codes to the Microsoft Authenticator app, and switch on security defaults.',
  why:'Text-message codes can be stolen through SIM swaps and fake login pages. An authenticator app with number matching is much harder to trick, and it is free.',
  mins:6,device:'Phone plus your work computer',
- steps:[
+ video:'reel03.mp4',steps:[
  {t:'Install Microsoft Authenticator',d:'Install Microsoft Authenticator from the App Store or Play Store on your phone.',path:['App Store or Play Store','Microsoft Authenticator'],
   ui:{dev:'phone',app:'Before you start',type:'list',items:['Install Microsoft Authenticator','Allow notifications for it','Have your work computer open']}},
  {t:'Open your security info',d:'On your computer, go to mysignins.microsoft.com/security-info and click Add sign-in method.',path:['mysignins.microsoft.com','Security info','Add sign-in method'],
@@ -396,7 +396,7 @@ window.DNA_GUIDES.push(
 {id:'account-sessions',cat:'accounts',title:'Kick strangers out of your account',hook:'See every device signed in to your Google and Microsoft accounts and sign out the ones you don’t know.',
  why:'Changing a password doesn’t always end sessions that are already open. Checking signed-in devices shows whether someone else is in, and signing them out cuts them off.',
  mins:4,device:'Computer or phone',
- steps:[
+ video:'reel18.mp4',steps:[
  {t:'Google: open Your devices',d:'Go to myaccount.google.com, choose Security, then Manage all devices under Your devices.',path:['Google Account','Security','Your devices'],
   ui:{dev:'desk',app:'Google Account',url:'myaccount.google.com/device-activity',type:'rules',label:'Signed-in devices (examples)',items:[{l:'Pixel 8 · Sydney · this device',ok:true},{l:'Windows PC · Sydney · today',ok:true},{l:'Linux · unknown location · 3 days ago',ok:false}],ok:'Yours',bad:'Unknown',gone:'Signed out'}},
  {t:'Sign out what you don’t recognise',d:'Click the unknown device and choose Sign out. Then check Recent security activity on the Security page.',path:['Your devices','Device','Sign out'],done:'Unknown Google sessions signed out',
@@ -412,7 +412,7 @@ window.DNA_GUIDES.push(
 {id:'third-party-access',cat:'accounts',title:'Apps you forgot you gave access to',hook:'Remove old apps and websites that can still read your Google, Microsoft or Facebook account.',
  why:'Every “Sign in with Google” or app you allowed to read your email or files keeps that access until you remove it. Old, abandoned apps are an easy way in.',
  mins:4,device:'Computer',
- steps:[
+ video:'reel36.mp4',steps:[
  {t:'Google: open third-party connections',d:'Go to myaccount.google.com, choose Security, then Your connections to third-party apps & services.',path:['Google Account','Security','Third-party connections'],
   ui:{dev:'desk',app:'Google Account',url:'myaccount.google.com/connections',type:'rules',label:'Connected apps (examples)',items:[{l:'Xero · Sign in with Google',ok:true},{l:'Free PDF Merger · can read and delete Gmail',ok:false},{l:'Old survey tool · access to Drive',ok:false}],ok:'Keep',bad:'Remove',gone:'Removed'}},
  {t:'Remove access',d:'Click each app you don’t use and choose Delete all connections. Pay attention to anything with access to Gmail or Drive.',path:['Connection','Delete all connections'],done:'Old Google connections removed',
@@ -428,7 +428,7 @@ window.DNA_GUIDES.push(
 {id:'breach-check',cat:'accounts',title:'Has your email been leaked?',hook:'Check your email addresses on Have I Been Pwned, change exposed passwords and turn on alerts.',
  why:'When a website is breached, email addresses and passwords end up on criminal lists. If you reused that password, every account that shares it is at risk.',
  mins:5,device:'Computer or phone',
- steps:[
+ video:'reel23.mp4',steps:[
  {t:'Search your email address',d:'Go to haveibeenpwned.com, type each email address you use, and click Check.',path:['haveibeenpwned.com','Check'],
   ui:{dev:'desk',app:'Have I Been Pwned',url:'haveibeenpwned.com',type:'form',fields:[{l:'Email address',v:'you@yourbusiness.com.au'}],button:'Check'}},
  {t:'Read the results',d:'Each breach shows what was exposed. Passwords exposed means change it now on that site and anywhere you reused it.',path:['Results'],done:'Breaches checked',
@@ -444,7 +444,7 @@ window.DNA_GUIDES.push(
 {id:'password-manager',cat:'accounts',title:'Set up a password manager in 3 minutes',hook:'Move your passwords into a password manager, protect it properly, and stop reusing passwords for good.',
  why:'Reused passwords are the main way one breach turns into many. A password manager creates and remembers a different password for every site, and fills it in only on the real website.',
  mins:10,device:'Computer and phone',
- steps:[
+ video:'reel12.mp4',steps:[
  {t:'Choose a password manager',d:'Pick one your whole team can use. Business plans let you share logins safely and remove access when staff leave.',path:['Choose'],
   ui:{dev:'desk',app:'Options',type:'list',items:['Bitwarden or 1Password: work across all devices, with business plans','Apple Passwords: iPhone and Mac households','Google Password Manager: Chrome and Android households']}},
  {t:'Create a strong master passphrase',d:'Use four or more random words you will remember. This is the one password you must never reuse or write on the desk.',path:['Create account','Master password'],done:'Strong master passphrase set',
@@ -463,7 +463,7 @@ window.DNA_GUIDES.push(
  why:'myGov links to your tax, Medicare and Centrelink records, so criminals target it, especially around tax time. A passkey or a stronger sign-in method makes stolen passwords useless.',
  note:'myGov menu names change from time to time. If a label differs, look for “sign in options” in your profile.',
  mins:4,device:'Phone or computer',
- steps:[
+ video:'reel27.mp4',steps:[
  {t:'Go to myGov yourself',d:'Type my.gov.au into your browser or open the myGov app. Never sign in from a link in a text or email.',path:['Browser','my.gov.au'],
   ui:{dev:'desk',app:'myGov',url:'my.gov.au',type:'list',items:['Type my.gov.au yourself, or use the myGov app','Check the address bar before signing in','Never follow a sign-in link from a message']}},
  {t:'Open your sign-in options',d:'Sign in, open your profile or account settings, and choose Sign in options.',path:['myGov','Profile','Sign in options'],
@@ -480,7 +480,7 @@ window.DNA_GUIDES.push(
  why:'Accounting software holds bank details, payroll and supplier records. A former staff member’s login or an old adviser account is a quiet way in.',
  note:'Menu names differ between Xero, MYOB and other packages. DNA can do this review with you.',
  mins:6,device:'Computer, admin login',
- steps:[
+ video:'reel32.mp4',steps:[
  {t:'Use an authenticator app for MFA',d:'Xero and MYOB both require two-step sign-in. Make sure yours uses an authenticator app (such as Xero Verify or Google Authenticator) rather than texts.',path:['Account settings','Security'],done:'Authenticator-based MFA in use',
   ui:{dev:'desk',app:'Login security',type:'radio',label:'Two-step authentication method',opts:['Authenticator app','SMS code'],from:1,to:0}},
  {t:'Review every user',d:'Open the user list (in Xero, Settings then Users; in MYOB Business, Settings then User access) and check each name.',path:['Settings','Users'],done:'User list reviewed',
@@ -498,7 +498,7 @@ window.DNA_GUIDES.push(
  why:'Smart gadgets rarely get security updates, and visitors’ phones can carry malware. A guest network keeps them online but away from your computers, printers and files.',
  note:'Menu names differ between router brands. Look for “Guest network” or “Guest Wi-Fi”.',
  mins:6,device:'Router admin login',
- steps:[
+ video:'reel16.mp4',steps:[
  {t:'Open the guest network settings',d:'Log in to your router (the address and login are on its label) and open Wireless, then Guest network.',path:['Router admin','Wireless','Guest network'],
   ui:{dev:'desk',app:'Router admin',url:'http://192.168.1.1/wireless',type:'menu',items:['Wireless settings','Wireless security','Guest network','WPS'],pick:'Guest network'}},
  {t:'Turn it on with its own name',d:'Switch on the guest network and give it a clear name, such as YourBusiness-Guest.',path:['Guest network','Enable'],done:'Guest network on',
@@ -514,7 +514,7 @@ window.DNA_GUIDES.push(
 {id:'hotspot-vs-cafe',cat:'network',title:'Cafe Wi-Fi vs your hotspot',hook:'Use your phone’s hotspot instead of public Wi-Fi, set it up securely, and stop your phone joining open networks by itself.',
  why:'Anyone can set up a fake “Free Airport Wi-Fi” and watch what connects. Your phone’s hotspot is a private network you control.',
  mins:4,device:'Phone and laptop',
- steps:[
+ video:'reel24.mp4',steps:[
  {t:'Why public Wi-Fi is risky',d:'Most sites use encryption, but fake hotspots can still push you to fake login pages or intercept apps that don’t.',path:['Public Wi-Fi'],
   ui:{dev:'phone',app:'Public Wi-Fi risks',type:'list',items:['Fake networks with real-sounding names','Login pages that ask for your email password','Other users on the same network can see your device']}},
  {t:'iPhone: set up Personal Hotspot',d:'Open Settings, then Personal Hotspot. Switch on Allow Others to Join and set a long Wi-Fi password.',path:['Settings','Personal Hotspot'],done:'iPhone hotspot with a strong password',
@@ -531,7 +531,7 @@ window.DNA_GUIDES.push(
  why:'Smart speakers and TVs listen for their wake word, and can keep recordings or report what you watch. A few settings limit what is kept and shared.',
  note:'Menu names change between app versions and TV brands. Look for the privacy section.',
  mins:6,device:'Alexa or Google Home app, smart TV',
- steps:[
+ video:'reel33.mp4',steps:[
  {t:'Use the mute button',d:'Every smart speaker has a physical microphone button. Use it in meeting rooms and when discussing client matters.',path:['Speaker','Mic button'],
   ui:{dev:'phone',app:'Habits',type:'list',items:['Press mic-off in meeting rooms','Mute during calls about clients or money','Unplug speakers in rooms where you work with client files']}},
  {t:'Alexa: stop saving recordings',d:'In the Alexa app, open More, then Settings, then Alexa Privacy, then Manage Your Alexa Data. Under voice recordings choose Don’t save recordings.',path:['Alexa app','Alexa Privacy','Manage Your Alexa Data'],done:'Alexa recordings not saved',
@@ -580,7 +580,7 @@ window.DNA_GUIDES.push(
 {id:'instagram-security',cat:'messaging',title:'Someone logged into your Instagram',hook:'Turn on two-factor authentication, check where you’re logged in, and learn to spot fake “Instagram” emails.',
  why:'A stolen business Instagram can be used to scam your followers or held for ransom. Two-factor authentication and a quick session check stop most takeovers.',
  mins:4,device:'Instagram app',
- steps:[
+ video:'reel11.mp4',steps:[
  {t:'Open Password and security',d:'In Instagram, tap your profile, then the menu, then Accounts Center, then Password and security.',path:['Profile','Menu','Accounts Center','Password and security'],
   ui:{dev:'phone',app:'Password and security',type:'menu',items:['Change password','Two-factor authentication','Where you’re logged in','Login alerts','Recent emails'],pick:'Two-factor authentication'}},
  {t:'Turn on two-factor authentication',d:'Choose your account and pick Authentication app. Text messages work, but an app is safer.',path:['Two-factor authentication','Method'],done:'Instagram 2FA with an app',
@@ -598,7 +598,7 @@ window.DNA_GUIDES.push(
 {id:'linkedin-security',cat:'messaging',title:'Fake recruiters on LinkedIn',hook:'Turn on two-step verification, tidy your visibility settings, and spot the fake recruiter and investment profiles.',
  why:'Fake recruiters use LinkedIn to send malware disguised as job tests, collect ID documents, or start investment scams. Your profile is also a source for fake emails sent in your name.',
  mins:4,device:'LinkedIn app or website',
- steps:[
+ video:'reel29.mp4',steps:[
  {t:'Turn on two-step verification',d:'Open Settings & Privacy, then Sign in & security, then Two-step verification, and choose Authenticator app.',path:['Settings & Privacy','Sign in & security','Two-step verification'],done:'LinkedIn two-step verification on',
   ui:{dev:'desk',app:'LinkedIn',url:'linkedin.com/mypreferences',type:'switch',rows:[{l:'Two-step verification',s:'Authenticator app',from:false,to:true}]}},
  {t:'Check where you’re signed in',d:'In Sign in & security, open Where you’re signed in and end any session you don’t recognise.',path:['Sign in & security','Where you’re signed in'],done:'Unknown LinkedIn sessions ended',
@@ -614,7 +614,7 @@ window.DNA_GUIDES.push(
 {id:'facebook-page',cat:'messaging',title:'Your business Facebook page is worth stealing',hook:'Lock down who can run your Facebook page, require 2FA for everyone, and ignore fake “Meta Support” warnings.',
  why:'Hijacked business pages are sold or used to run scam ads. Most are taken by tricking an admin with a fake policy warning, or through an old agency login nobody removed.',
  mins:6,device:'Facebook and Meta Business Suite',
- steps:[
+ video:'reel20.mp4',steps:[
  {t:'Turn on 2FA on your own account',d:'In Facebook, open Settings & privacy, then Accounts Center, then Password and security, then Two-factor authentication, and choose Authentication app.',path:['Accounts Center','Password and security','Two-factor authentication'],done:'Your Facebook 2FA on',
   ui:{dev:'phone',app:'Two-factor authentication',type:'switch',rows:[{l:'Two-factor authentication',s:'Authentication app',from:false,to:true}]}},
  {t:'Check who has access to the page',d:'In Meta Business Suite, open Settings, then People. Remove anyone who no longer works with you, and lower full control where it isn’t needed.',path:['Meta Business Suite','Settings','People'],done:'Page access cleaned up',
@@ -631,7 +631,7 @@ window.DNA_GUIDES.push(
 {id:'ato-scams',cat:'scams',title:'The ATO is not texting you a link',hook:'Spot fake ATO and myGov messages, check what’s real by signing in yourself, and know where to report.',
  why:'Tax time brings waves of fake “refund” and “debt” messages that copy the ATO’s look. The ATO doesn’t send links to sign in, so the link itself is the giveaway.',
  mins:3,device:'Anyone with a phone',doneTitle:'Your ATO scam checklist',
- steps:[
+ video:'reel07.mp4',steps:[
  {t:'Recognise the fake',d:'Scam messages promise a refund or threaten a debt or arrest, and include a link.',path:['Messages','New text'],done:'You can recognise fake ATO messages',
   ui:{dev:'phone',app:'Messages',type:'email',from:'ATO',reply:'+61 4XX XXX XXX',subject:'Text message (example)',body:'Your tax refund of $1,286.40 is <mark>ready to claim</mark>. Verify now at <mark>ato-refund-claim.com</mark> <mark>within 24 hours</mark>.',flags:['Refund bait','Not ato.gov.au','Deadline']}},
  {t:'Check by signing in yourself',d:'Type my.gov.au yourself or open the ATO app. If there is real news, it will be in your myGov inbox or ATO online services.',path:['my.gov.au','Inbox'],done:'You check by signing in yourself',
@@ -647,7 +647,7 @@ window.DNA_GUIDES.push(
 {id:'qr-scams',cat:'scams',title:'QR codes that steal',hook:'Spot fake QR codes on parking meters, invoices and parcel cards before they take you to a payment page.',
  why:'Criminals stick their own QR codes over real ones, or put them in emails, because a QR code hides the web address until you scan it.',
  mins:3,device:'Phone',doneTitle:'Your QR code rules',
- steps:[
+ video:'reel17.mp4',steps:[
  {t:'Check for a sticker over the code',d:'On parking meters, posters and menus, feel for a sticker on top of the printed code.',path:['Before you scan'],done:'You check for stickers',
   ui:{dev:'phone',app:'Look first',type:'list',items:['A sticker on top of the printed code','A code in an odd place, like a pole near the meter','Damaged or peeling labels']}},
  {t:'Read the address before you open it',d:'Your camera shows the web address before opening it. Check it belongs to the real business or council.',path:['Camera','Preview'],done:'You read the address first',
@@ -663,7 +663,7 @@ window.DNA_GUIDES.push(
 {id:'deepfake-voice',cat:'scams',title:'Your boss’s voice, cloned',hook:'AI can copy a voice from a short clip. Agree a code word and a call-back rule before someone uses it on your team.',
  why:'Criminals use AI to copy the voice of a director or family member and call asking for an urgent payment or gift cards. A simple rule agreed in advance beats even a perfect copy.',
  mins:3,device:'Owners and finance staff',doneTitle:'Your voice-scam rules',
- steps:[
+ video:'reel13.mp4',steps:[
  {t:'Know the pattern',d:'These calls follow the same script.',path:['The call'],done:'You know the pattern',
   ui:{dev:'phone',app:'Incoming call',type:'list',items:['A familiar voice, often “on the road” or noisy','An urgent payment, transfer or gift cards','“Don’t tell anyone, I’ll explain later”']}},
  {t:'Agree a code word',d:'Pick a word or question only your team (or family) knows. Anyone asking for money by phone must give it.',path:['Team rule'],done:'Code word agreed',
@@ -679,7 +679,7 @@ window.DNA_GUIDES.push(
 {id:'ai-chatbots',cat:'scams',title:'What not to paste into an AI chatbot',hook:'Keep client data, TFNs and passwords out of public AI tools, and switch off training on your chats.',
  why:'Free AI chatbots may keep what you type and use it to improve their models. Pasting client records into them can breach your privacy duties and client trust.',
  mins:3,device:'Anyone using AI at work',doneTitle:'Your AI rules',
- steps:[
+ video:'reel26.mp4',steps:[
  {t:'Never paste these',d:'Treat a public chatbot like a stranger’s inbox.',path:['Rule'],done:'You know what not to paste',
   ui:{dev:'desk',app:'Never paste',type:'list',items:['Tax file numbers, licence or passport details','Client names with financial or health information','Passwords, bank details or contracts under NDA']}},
  {t:'Turn off training on your chats',d:'In ChatGPT, open Settings, then Data controls, and switch off Improve the model for everyone. Other tools have similar settings.',path:['ChatGPT','Settings','Data controls'],done:'Chat training off',
@@ -696,7 +696,7 @@ window.DNA_GUIDES.push(
 {id:'cost-of-attack',cat:'briefings',title:'What a cyber attack really costs a small business',hook:'The latest Australian figures, where the money goes, and what to put in place before it happens to you.',
  why:'ASD’s ACSC collects cost figures from businesses that report cybercrime. They help size the risk against what prevention costs.',
  mins:3,device:'Owners and managers',doneTitle:'What to put in place',
- steps:[
+ video:'reel30.mp4',steps:[
  {t:'The average reported cost',d:'Average self-reported cost of cybercrime per report, ASD’s ACSC Annual Cyber Threat Report 2025–26.',path:['ASD’s ACSC','2025–26'],done:'You know the average costs',
   ui:{dev:'desk',app:'Average cost per report',type:'list',items:['Small business: $55,400','Medium business: $141,300','Large business: $148,100']}},
  {t:'Where the money goes',d:'Reported losses are only part of it. Most of the cost is time and lost trading.',path:['Costs'],done:'You know where costs come from',
@@ -713,7 +713,7 @@ window.DNA_GUIDES.push(
  why:'Since 30 May 2025, businesses above a turnover threshold must report ransomware and cyber extortion payments to ASD. Most small businesses are exempt, but many DNA clients are above it.',
  note:'This is a summary, not legal advice. DNA can confirm whether the rules apply to you.',
  mins:3,device:'Owners and directors',doneTitle:'Reporting at a glance',
- steps:[
+ video:'reel35.mp4',steps:[
  {t:'Does it apply to you?',d:'The rule covers businesses carrying on business in Australia with annual turnover over $3 million in the previous financial year, and critical infrastructure entities.',path:['Who'],done:'You know whether it applies',
   ui:{dev:'desk',app:'Who must report',type:'list',items:['Turnover over $3 million last financial year','Responsible entities for critical infrastructure','Smaller businesses are exempt']}},
  {t:'What triggers a report',d:'A report is needed when you, or someone on your behalf, makes a payment or gives a benefit to someone demanding it after a cyber incident.',path:['Trigger'],done:'You know what triggers a report',
@@ -746,7 +746,7 @@ window.DNA_GUIDES.push(
 {id:'essential-eight',cat:'briefings',title:'Essential Eight in plain English',hook:'The eight controls ASD recommends to stop most attacks, explained for business owners in one minute each.',
  why:'The Essential Eight is ASD’s baseline for protecting Windows-based networks. Insurers, auditors and larger clients increasingly ask how far along you are.',
  mins:8,device:'Owners and IT contacts',doneTitle:'The Essential Eight',
- steps:[
+ video:'reel21.mp4',steps:[
  {t:'1. Patch applications',d:'Update browsers, Office, PDF readers and other apps quickly, and remove apps that are no longer supported.',path:['Essential Eight','Patch applications'],done:'Patch applications',
   ui:{dev:'desk',app:'Patch applications',type:'list',items:['Automatic updates on','Critical fixes within 48 hours','Remove unsupported software']}},
  {t:'2. Patch operating systems',d:'Keep Windows, macOS and phones up to date, and replace devices that no longer get updates.',path:['Essential Eight','Patch operating systems'],done:'Patch operating systems',
