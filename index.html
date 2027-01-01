@@ -622,8 +622,10 @@ function slides(g){
 /* player */
 const P=$('player'),deck=$('pDeck');let cur=null,timer=null,lastFocus=null,watch=null;
 function railHtml(g){const items=['Overview',...g.steps.map(s=>s.t),g.doneTitle||'Done'];return items.map((t,i)=>`<li><button type="button" data-go="${i}"><b>${i===0?'•':i===items.length-1?'✓':i}</b><span>${esc(t)}</span></button></li>`).join('')}
+let closeT=0;
 function openGuide(id,idx,video){
   const g=G.find(x=>x.id===id);if(!g)return;
+  clearTimeout(closeT);hideVideo();
   cur=g;state.open=id;lastFocus=document.activeElement;
   const c=catOf(g.cat);
   $('pbox').style.setProperty('--a',c.a);
@@ -650,11 +652,11 @@ function go(i,behavior){const s=deck.children[i];if(!s)return;deck.scrollTo({lef
 function stopPlay(){clearInterval(timer);timer=null;$('pPlay').setAttribute('aria-pressed','false');$('pPlay').textContent='Auto-play'}
 function closeGuide(){
   stopPlay();hideVideo();P.classList.remove('show');document.body.style.overflow='';state.open=null;
-  setTimeout(()=>{P.hidden=true;deck.innerHTML=''},300);watch?.disconnect();
+  clearTimeout(closeT);closeT=setTimeout(()=>{P.hidden=true;deck.innerHTML=''},300);watch?.disconnect();
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   lastFocus?.focus?.({preventScroll:true});
 }
-function showVideo(){if(!cur?.video)return;stopPlay();const v=$('pV');if(!v.getAttribute('src'))v.src=cur.video;$('pVidT').textContent='Video guide: '+cur.title;$('pVid').hidden=false;v.play?.().catch(()=>{})}
+function showVideo(){if(!cur?.video)return;stopPlay();const v=$('pV');if(v.getAttribute('src')!==cur.video){v.src=cur.video;v.load?.()}$('pVidT').textContent='Video guide: '+cur.title;$('pVid').hidden=false;v.play?.().catch(()=>{})}
 function hideVideo(){const v=$('pV');v.pause?.();$('pVid').hidden=true}
 
 $('pClose').addEventListener('click',closeGuide);
