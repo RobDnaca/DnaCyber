@@ -170,7 +170,7 @@ window.DNA_GUIDES.push(
 {id:'voice-history',cat:'devices',title:'Delete what Siri and Google Assistant heard',hook:'Clear saved voice recordings and stop sharing audio to “improve” voice assistants.',
  why:'Voice assistants can keep a history of what you asked and, with some settings, audio recordings. Deleting it and opting out of sharing takes two minutes.',
  mins:3,device:'iPhone or Android',
- steps:[
+ video:'reel40.mp4',steps:[
  {t:'Delete Siri history',d:'On iPhone open Settings, tap Siri (Siri & Search on older versions), then Siri & Dictation History, and tap Delete Siri & Dictation History.',path:['Settings','Siri','Siri & Dictation History'],done:'Siri history deleted',
   ui:{dev:'phone',app:'Siri',type:'menu',items:['Talk & Type to Siri','Language','Voice','Siri Responses','Siri & Dictation History'],pick:'Siri & Dictation History'}},
  {t:'Stop sharing audio with Apple',d:'In Settings, tap Privacy & Security, then Analytics & Improvements, and switch off Improve Siri & Dictation.',path:['Privacy & Security','Analytics & Improvements'],done:'Improve Siri & Dictation off',
@@ -247,7 +247,7 @@ window.DNA_GUIDES.push(
 {id:'location-cleanup',cat:'devices',title:'Location spring-clean',hook:'Switch apps to “only while using”, turn off precise location where it isn’t needed, and share photos without your address.',
  why:'Many apps can see where you are all the time, and photos carry the exact place they were taken. A short clean-up limits what apps and the people you share with can learn.',
  mins:5,device:'iPhone or Android',
- steps:[
+ video:'reel45.mp4',steps:[
  {t:'iPhone: find apps using Always',d:'Open Settings, then Privacy & Security, then Location Services. Look for apps marked Always.',path:['Settings','Privacy & Security','Location Services'],done:'Always-on location apps found',
   ui:{dev:'phone',app:'Location Services',type:'rules',label:'Apps (examples)',items:[{l:'Maps · While Using',ok:true},{l:'Shopping app · Always',ok:false},{l:'Weather · Always',ok:false}],ok:'Fine',bad:'Always',gone:'Changed'}},
  {t:'iPhone: switch to While Using',d:'Tap each app and choose While Using the App, or Never if it has no reason to know.',path:['Location Services','App'],done:'iPhone apps set to While Using',
@@ -296,7 +296,7 @@ window.DNA_GUIDES.push(
 {id:'extension-audit',cat:'devices',title:'Extensions that read everything you type',hook:'Remove browser extensions you don’t use and limit the rest to work only when you click them.',
  why:'Extensions with access to “all sites” can read the pages you visit, including email and banking. Popular extensions are sometimes sold and turned into spyware by new owners.',
  mins:4,device:'Chrome or Edge',
- steps:[
+ video:'reel37.mp4',steps:[
  {t:'Open your extensions',d:'Type chrome://extensions in Chrome, or edge://extensions in Edge, and press Enter.',path:['Address bar','chrome://extensions'],
   ui:{dev:'desk',app:'Extensions',url:'chrome://extensions',type:'menu',title:'Your extensions (examples)',items:['Password manager','PDF converter','Coupon finder','Ad blocker'],pick:'Coupon finder'}},
  {t:'Remove what you don’t use',d:'Click Remove on anything you don’t recognise or haven’t used in months. Fewer extensions means fewer ways in.',path:['Extensions','Remove'],done:'Unused extensions removed',
@@ -329,7 +329,7 @@ window.DNA_GUIDES.push(
 {id:'disk-encryption',cat:'devices',title:'Lost laptop, safe data',hook:'Encrypt your laptop with BitLocker or FileVault so a stolen device doesn’t mean stolen client files.',
  why:'Without encryption, anyone with a stolen laptop can pull out the drive and read every file. With encryption on, the data is unreadable without your sign-in or recovery key.',
  mins:5,device:'Windows or Mac laptop',
- steps:[
+ video:'reel43.mp4',steps:[
  {t:'Windows: check Device encryption',d:'Open Settings, then Privacy & security, then Device encryption. If you see it, switch it on.',path:['Settings','Privacy & security','Device encryption'],done:'Windows device encryption on',
   ui:{dev:'desk',app:'Settings',url:'Privacy & security › Device encryption',type:'switch',rows:[{l:'Device encryption',s:'Helps protect your data if the device is lost',from:false,to:true}]}},
  {t:'Windows Pro: turn on BitLocker',d:'If Device encryption isn’t listed, search Start for Manage BitLocker and click Turn on BitLocker for the C: drive.',path:['Start','Manage BitLocker','Turn on BitLocker'],done:'BitLocker on',
@@ -345,7 +345,7 @@ window.DNA_GUIDES.push(
 {id:'auto-updates',cat:'devices',title:'The 10-second habit: update and restart',hook:'Turn on automatic updates for Windows, Mac, iPhone, Android and apps, then restart once a week.',
  why:'Most attacks use flaws that already have a fix. Updates only protect you once they are installed, and many need a restart to finish.',
  mins:5,device:'Every device you use',
- steps:[
+ video:'reel46.mp4',steps:[
  {t:'Windows: get updates as soon as they’re ready',d:'Open Settings, then Windows Update. Switch on Get the latest updates as soon as they’re available and install anything waiting.',path:['Settings','Windows Update'],done:'Windows updates automatic',
   ui:{dev:'desk',app:'Windows Update',type:'switch',rows:[{l:'Get the latest updates as soon as they’re available',s:'Security fixes arrive sooner',from:false,to:true}]}},
  {t:'Mac: automatic updates',d:'Open System Settings, then General, then Software Update. Click the info button next to Automatic updates and switch everything on.',path:['System Settings','General','Software Update'],done:'Mac updates automatic',
@@ -549,7 +549,7 @@ window.DNA_GUIDES.push(
 {id:'security-cameras',cat:'network',title:'Security cameras with factory passwords',hook:'Change the default login, update the firmware, turn on 2FA and keep your cameras off the open internet.',
  why:'Cameras with factory passwords are routinely found and viewed by strangers online. They can also give attackers a foothold inside your network.',
  mins:8,device:'Camera app and router',
- steps:[
+ video:'reel38.mp4',steps:[
  {t:'Change the default login',d:'In the camera’s app or web page, change the admin username and password from the factory values.',path:['Camera app','Device settings','Password'],done:'Camera default password changed',
   ui:{dev:'phone',app:'Camera settings',type:'field',label:'Device password',from:'admin / 123456 (factory)',to:'Unique password from your password manager'}},
  {t:'Update the firmware',d:'Check for a firmware update in the camera app and switch on automatic updates if offered.',path:['Device settings','Firmware'],done:'Camera firmware updated',
@@ -565,7 +565,7 @@ window.DNA_GUIDES.push(
 {id:'airdrop-quickshare',cat:'network',title:'AirDrop and Quick Share strangers',hook:'Stop strangers sending you files and pictures, and stop your phone broadcasting your name.',
  why:'Open AirDrop or Quick Share lets anyone nearby send you images or files, and a phone named after you tells people who you are. Contacts-only settings fix both.',
  mins:2,device:'iPhone or Android',
- steps:[
+ video:'reel41.mp4',steps:[
  {t:'iPhone: AirDrop contacts only',d:'Open Settings, then General, then AirDrop, and choose Contacts Only.',path:['Settings','General','AirDrop'],done:'AirDrop set to contacts only',
   ui:{dev:'phone',app:'AirDrop',type:'radio',label:'AirDrop',opts:['Receiving Off','Contacts Only','Everyone for 10 Minutes'],from:2,to:1}},
  {t:'Android: Quick Share contacts only',d:'Open Settings, then Connected devices, then Connection preferences, then Quick Share. Under who can share with you, choose Contacts or Your devices.',path:['Settings','Connected devices','Quick Share'],done:'Quick Share set to contacts',
@@ -730,7 +730,7 @@ window.DNA_GUIDES.push(
  why:'Tranche 2 entities must collect and keep customer identification for AML/CTF purposes. That information is covered by the Australian Privacy Principles even if your business was small-business exempt.',
  note:'This is a summary, not legal advice. AUSTRAC and the OAIC publish the full rules.',
  mins:4,device:'Professional firms and agents',doneTitle:'Your tranche 2 checklist',
- steps:[
+ video:'reel44.mp4',steps:[
  {t:'Who is covered',d:'From 1 July 2026, these businesses provide AML/CTF designated services.',path:['Tranche 2 entities'],done:'You know who is covered',
   ui:{dev:'desk',app:'Tranche 2 entities',type:'list',items:['Real estate agents, buyer’s agents and property developers','Lawyers and conveyancers','Accountants, trust and company service providers, and dealers in precious metals and stones']}},
  {t:'What changes for privacy',d:'Personal information you handle for AML/CTF purposes must be managed under the Australian Privacy Principles, even if you were small-business exempt. The OAIC estimates over 100,000 small businesses are affected.',path:['Privacy Act'],done:'Privacy duties understood',
@@ -769,7 +769,7 @@ window.DNA_GUIDES.push(
  why:'Cyber insurance forms ask detailed questions about your security. A “no” can raise the premium, add exclusions or mean no cover at all, and a wrong “yes” can put a claim at risk.',
  note:'Questions vary by insurer and policy. Answer accurately; DNA can help you check before you sign.',
  mins:4,device:'Owners renewing cover',doneTitle:'Ready for renewal',
- steps:[
+ video:'reel42.mp4',steps:[
  {t:'MFA on email and remote access',d:'Almost every form asks whether MFA is on for email, remote access and admin accounts.',path:['Question 1'],done:'MFA on email and remote access',
   ui:{dev:'desk',app:'Insurer question',type:'radio',label:'Is MFA enforced for email and remote access?',opts:['No','Partly','Yes, for all users'],from:1,to:2}},
  {t:'Backups kept separate and tested',d:'Insurers want backups that ransomware can’t reach, and proof you can restore.',path:['Question 2'],done:'Backups separate and tested',
@@ -785,7 +785,7 @@ window.DNA_GUIDES.push(
 {id:'staff-offboarding',cat:'briefings',title:'When a staff member leaves',hook:'The offboarding checklist that closes every account, device and shared password on their last day.',
  why:'Former staff accounts are a common way in, whether through an old password, a forgotten forwarding rule or a shared login nobody changed.',
  mins:5,device:'Owners and office managers',doneTitle:'Offboarding done',
- steps:[
+ video:'reel39.mp4',steps:[
  {t:'Disable accounts on the last day',d:'Disable their Microsoft 365 or Google account at the end of their final day, not weeks later.',path:['Admin centre','Users'],done:'Accounts disabled',
   ui:{dev:'desk',app:'Admin centre',type:'switch',rows:[{l:'Account sign-in allowed',s:'Former staff member',from:true,to:false},{l:'Signed out of all sessions',s:'',from:false,to:true}]}},
  {t:'Keep their mailbox, not their access',d:'Convert the mailbox to a shared mailbox or delegate it to their manager, and check it for forwarding rules.',path:['Mailbox','Delegation'],done:'Mailbox handed over',
@@ -801,7 +801,7 @@ window.DNA_GUIDES.push(
 {id:'why-accountant',cat:'briefings',title:'Why your accountant cares about your cyber security',hook:'A cyber incident is a financial event. Here’s how it hits your cash, your records and your obligations, and where DNA helps.',
  why:'DNA Cyber sits inside a chartered accounting firm because the damage from an attack shows up in the numbers: lost payments, disrupted trading, missing records and reporting duties.',
  mins:3,device:'DNA clients',doneTitle:'How DNA helps',
- steps:[
+ video:'reel47.mp4',steps:[
  {t:'It hits cash first',d:'Payment-redirection fraud and downtime cost money straight away.',path:['Cash'],done:'Cash impact understood',
   ui:{dev:'desk',app:'Cash',type:'list',items:['Supplier payments sent to criminals','Invoices not issued while systems are down','Costs to recover systems and data']}},
  {t:'It puts your records at risk',d:'Tax, payroll and client records need to be complete and available.',path:['Records'],done:'Record risks understood',
